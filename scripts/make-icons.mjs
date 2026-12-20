@@ -42,4 +42,16 @@ await sharp('public/media/garage-front.webp')
   .jpeg({ quality: 82, mozjpeg: true })
   .toFile('public/og-image.jpg');
 
-console.log('Icons and og-image written to public/');
+// Per-page share images (1200 × 630) from the real workshop photos.
+const { mkdir } = await import('node:fs/promises');
+await mkdir('public/og', { recursive: true });
+const crops = {
+  'wheel-alignment': ['public/media/alignment-rig.webp', 'centre'],
+  'wheel-balancing': ['public/media/tyre-bay.webp', 'centre'],
+  tyres: ['public/media/machine-line.webp', 'centre'],
+  'car-repair': ['public/media/engine-bay.webp', 'centre'],
+};
+for (const [name, [src, position]] of Object.entries(crops))
+  await sharp(src).resize(1200, 630, { fit: 'cover', position }).jpeg({ quality: 80, mozjpeg: true }).toFile(`public/og/${name}.jpg`);
+
+console.log('Icons and share images written to public/');

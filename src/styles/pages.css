@@ -1,0 +1,150 @@
+/* ═════════════ CONTENT PAGES (services, car-care guides, 404) ═════════════
+   Same tokens, type and components as the home page; static, fast layouts. */
+
+.page-main { padding: calc(var(--nav-h) + 1.5rem) 0 var(--section-pad); }
+
+.crumbs { padding: 0 var(--gutter); margin-bottom: clamp(1.5rem, 4vw, 3rem); }
+.crumbs ol { display: flex; flex-wrap: wrap; gap: 0.4rem; font: 600 0.82rem/1.4 var(--f-label); letter-spacing: 0.05em; text-transform: uppercase; color: var(--c-dim); }
+.crumbs li + li::before { content: '/'; margin-right: 0.4rem; color: var(--c-blue); }
+.crumbs a { color: var(--c-muted); text-decoration: none; }
+.crumbs a:hover { color: var(--c-blue); }
+.crumbs [aria-current] { color: var(--c-text); }
+
+.page-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  padding: 0 var(--gutter);
+  margin-bottom: clamp(3rem, 7vw, 6rem);
+}
+.page-hero--hub, .page-hero--guide:not(:has(figure)) { grid-template-columns: minmax(0, 1fr); max-width: 64rem; }
+.page-hero__title {
+  font-family: var(--f-display);
+  font-variation-settings: 'wdth' 64;
+  font-weight: 850;
+  text-transform: uppercase;
+  font-size: clamp(2.6rem, 6.4vw, 6rem);
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  margin-bottom: 1.5rem;
+}
+.page-hero--guide .page-hero__title { font-size: clamp(2.3rem, 5vw, 4.6rem); }
+.page-hero .lead { color: var(--c-muted); margin-bottom: 2rem; }
+.page-hero .lead a { color: var(--c-text); }
+.page-hero__meta { font: 600 0.85rem/1.5 var(--f-label); letter-spacing: 0.04em; text-transform: uppercase; color: var(--c-dim); margin-bottom: 1.25rem; }
+.page-hero__photo .photo__frame { border-radius: var(--radius); aspect-ratio: 4 / 3.4; }
+
+.page-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(17rem, 24rem);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+  padding: 0 var(--gutter);
+}
+
+/* Readable long-form text */
+.prose { max-width: 46rem; }
+.prose h2 {
+  font-family: var(--f-display);
+  font-variation-settings: 'wdth' 72;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+  line-height: 1.05;
+  margin: 3rem 0 1rem;
+}
+.prose h2:first-child { margin-top: 0; }
+.prose h2::after { content: ''; display: block; width: 2.5rem; height: 3px; margin-top: 0.6rem; background: var(--c-red); }
+.prose p { color: var(--c-muted); line-height: 1.75; }
+.prose__list, .prose__steps { display: grid; gap: 0.65rem; margin: 0 0 1em; }
+.prose__list li, .prose__steps li { position: relative; padding-left: 2rem; color: var(--c-muted); line-height: 1.6; }
+.prose__list li::before { content: ''; position: absolute; left: 0.35rem; top: 0.62em; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--c-blue); }
+.prose__steps { counter-reset: step; }
+.prose__steps li { counter-increment: step; }
+.prose__steps li::before { content: counter(step, decimal-leading-zero); position: absolute; left: 0; top: 0.1em; font: 600 0.85rem/1.6 var(--f-label); color: var(--c-blue); }
+.prose__note {
+  margin-top: 2.5rem;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--c-amber);
+  background: rgba(255, 181, 74, 0.07);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  color: var(--c-text) !important;
+  font-size: 0.98rem;
+}
+.prose__brands { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--c-line); }
+.prose__brands b { color: var(--c-text); }
+
+/* Printable checklist */
+.checklist { display: grid; gap: 0.2rem; margin-bottom: 1rem; }
+.checklist label { display: flex; gap: 0.85rem; align-items: flex-start; padding: 0.7rem 0.25rem; border-top: 1px solid var(--c-line); cursor: pointer; color: var(--c-muted); line-height: 1.55; }
+.checklist input { flex: none; width: 1.15rem; height: 1.15rem; margin-top: 0.2rem; accent-color: var(--c-ok); }
+.checklist input:checked + span { color: var(--c-dim); text-decoration: line-through; text-decoration-color: var(--c-ok); }
+
+/* Contact card beside the text */
+.visit-card {
+  position: sticky;
+  top: calc(var(--nav-h) + 1.5rem);
+  padding: clamp(1.25rem, 2.4vw, 2rem);
+  background: linear-gradient(180deg, var(--c-bg-2), var(--c-bg));
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+}
+.visit-card__title { font-family: var(--f-display); font-variation-settings: 'wdth' 72; text-transform: uppercase; font-size: 1.5rem; line-height: 1; margin-bottom: 1rem; }
+.visit-card__address { color: var(--c-muted); line-height: 1.6; margin-bottom: 1.25rem; }
+.visit-card__facts { margin: 0 0 1.5rem; }
+.visit-card__facts > div { display: grid; grid-template-columns: 4.5rem 1fr; gap: 0.75rem; padding: 0.8rem 0; border-top: 1px solid var(--c-line); }
+.visit-card__facts dt { font: 600 0.8rem/1.6 var(--f-label); letter-spacing: 0.05em; text-transform: uppercase; color: var(--c-dim); }
+.visit-card__facts dd { margin: 0; font-size: 0.98rem; }
+.visit-card__facts dd a { display: block; color: var(--c-text); font-weight: 600; }
+.visit-card__facts small { color: var(--c-dim); }
+.visit-card .btn-row { flex-direction: column; }
+.visit-card .btn { width: 100%; }
+
+/* FAQ, related links and guide cards on content pages */
+.faq--page { padding: clamp(3rem, 7vw, 6rem) 0 0; border-top: 0; }
+.related { padding: clamp(3rem, 7vw, 6rem) var(--gutter) 0; }
+.faq--page .related__title { padding: 0 var(--gutter); }
+.related__title {
+  font-family: var(--f-display);
+  font-variation-settings: 'wdth' 68;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(1.8rem, 3.6vw, 3rem);
+  line-height: 1;
+  margin-bottom: 1.5rem;
+}
+.related__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); column-gap: 2rem; }
+.related__card { grid-template-columns: 1fr auto; }
+.related__card .link-card__k { grid-column: 1 / -1; color: var(--c-blue); }
+.related__card .link-card__t { font-size: clamp(1.2rem, 2vw, 1.6rem); }
+.related__card:last-child { border-bottom: 0; }
+.related__grid .related__card { border-bottom: 1px solid var(--c-line); }
+
+.guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: clamp(1rem, 2vw, 1.5rem); padding: 0 var(--gutter); }
+.guide-card img { width: calc(100% + 2 * clamp(1.25rem, 2.4vw, 2rem)); max-width: none; height: 12rem; object-fit: cover; margin: calc(-1 * clamp(1.25rem, 2.4vw, 2rem)) calc(-1 * clamp(1.25rem, 2.4vw, 2rem)) 1.25rem; border-radius: var(--radius) var(--radius) 0 0; }
+.guide-card .svc-card__title { padding-right: 0; }
+
+/* Footer on content pages: no animated rig */
+.footer--page .footer__brand { margin-bottom: 2.5rem; }
+
+@media (max-width: 900px) {
+  .page-hero, .page-body { grid-template-columns: minmax(0, 1fr); }
+  .page-hero__photo { max-width: 34rem; }
+  .visit-card { position: static; }
+}
+@media (max-width: 760px) {
+  .page-main { padding-bottom: 6rem; }
+}
+
+/* Print: the checklist and the text only */
+@media print {
+  .nav, .menu, .footer, .quickbar, .crumbs, .visit-card, .related, .btn, .btn-row, .page-hero__photo, .skip-link, [data-print] { display: none !important; }
+  body, .page-main { background: #fff !important; color: #000 !important; padding: 0 !important; }
+  .page-hero__title, .prose h2 { color: #000; font-size: 18pt; }
+  .prose p, .prose li, .checklist label, .lead, .page-hero__meta { color: #000 !important; }
+  .page-hero, .page-body { display: block; padding: 0; margin: 0 0 1rem; }
+  .checklist label { border-color: #ccc; padding: 0.3rem 0; }
+  .checklist input { accent-color: #000; }
+  .prose__note { background: none; border-left-color: #000; }
+}

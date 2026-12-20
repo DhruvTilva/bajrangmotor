@@ -13,7 +13,9 @@ import { page, ui, title as guTitle } from './gu.js';
 // 'langchange' event on document (detail.lang is 'en' or 'gu').
 // ─────────────────────────────────────────────────────────────────────────────
 
-let lang = 'en';
+// The Gujarati home page (/gu/) is prerendered in Gujarati; everything else starts in English.
+const prerendered = document.documentElement.dataset.pageLang === 'gu';
+let lang = prerendered ? 'gu' : 'en';
 const english = new Map(); // element → its English HTML, captured on first switch
 const enTitle = document.title;
 
@@ -64,6 +66,11 @@ function fitRingText() {
 
 export function setLang(next) {
   if (next === lang) return;
+  // The prerendered Gujarati page has no English text in it: load the English page instead.
+  if (prerendered) {
+    location.assign(`/${location.hash}`);
+    return;
+  }
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     if (!english.has(el)) english.set(el, read(el));
     const html = next === 'gu' ? page[el.dataset.i18n] : english.get(el);
@@ -80,14 +87,17 @@ export function setLang(next) {
   root.lang = lang === 'gu' ? 'gu' : 'en';
   root.classList.toggle('is-gu', lang === 'gu');
   document.title = lang === 'gu' ? guTitle : enTitle;
+  // Keep the address bar on the matching language URL, so a shared or reloaded link opens the same language.
+  if (location.pathname === '/' || location.pathname === '/gu/') history.replaceState(history.state, '', `${lang === 'gu' ? '/gu/' : '/'}${location.search}${location.hash}`);
   document.querySelectorAll('[data-lang-toggle]').forEach((btn) => {
     btn.setAttribute('aria-pressed', String(lang === 'gu'));
-    btn.setAttribute('aria-label', lang === 'gu' ? 'Switch to English' : 'ગુજરાતીમાં જુઓ (Switch to Gujarati)');
+    btn.setAttribute('aria-label', lang === 'gu' ? 'EN ગુજરાતી: switch to English' : 'EN ગુજરાતી: ગુજરાતીમાં જુઓ (switch to Gujarati)');
   });
   document.dispatchEvent(new CustomEvent('langchange', { detail: { lang } }));
 }
 
 export function initLang() {
+  if (prerendered) fitRingText();
   const toggles = [...document.querySelectorAll('[data-lang-toggle]')];
   // Point the switch out to first-time visitors: a pulse and shine on the
   // pill, and a short-lived bubble under it. Clicking ends it for this visit.

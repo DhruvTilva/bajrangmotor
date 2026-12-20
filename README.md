@@ -30,14 +30,24 @@ WhatsApp buttons link to `wa.me/<whatsapp>` from `business.js` (empty it to hide
 
 ## SEO
 
-- **`SITE_URL`** at the top of `src/data/business.js` is the one place for the domain. Canonical,
-  Open Graph/Twitter tags, the JSON-LD, `sitemap.xml` and `robots.txt` are all built from it.
-- **Structured data** (AutoRepair + WebSite + FAQPage) is generated at build time in `vite.config.js`
-  from `business.js`, `services.js` (`coreServices`) and `faq.js`, so it always matches the page.
-- **FAQ** and the **service cards** under the explorer are edited in `src/data/faq.js` and
-  `coreServices` in `src/data/services.js` (English + Gujarati).
-- `public/sitemap.xml` / `public/robots.txt` hold `{{siteUrl}}` tokens, filled in on build and in dev.
-- Favicons and the 1200×630 share image: `npm run icons` (from `public/favicon.svg` and the garage photo).
+- **`SITE_URL`** at the top of `src/data/business.js` is the one place for the domain. Canonical
+  tags, Open Graph, hreflang, JSON-LD, `sitemap.xml` and `robots.txt` are all built from it.
+- **Pages.** `scripts/site/pages.js` generates `/gu/` (the Gujarati home page), `/services/*`,
+  `/car-care/*` and `404.html` on every build/dev start. The text is in `src/content/services.js`
+  and `src/content/guides.js`. The generated folders are git-ignored; edit the content files, not the output.
+- **Structured data** (AutoRepair, Service, WebSite, WebPage, BreadcrumbList, FAQPage, Article,
+  VideoObject) comes from `scripts/site/schema.js`. Every page points to one business `@id`.
+- **FAQ** and the home service cards: `src/data/faq.js` and `coreServices` in `src/data/services.js`.
+- **Analytics / verification:** set `analytics.ga4`, `verification.google`, `verification.bing`
+  and `reviewUrl` in `business.js`. Nothing is added to the page until they are set. Call,
+  WhatsApp, directions and review clicks are sent to GA4 as events (no personal data).
+- **Checks:** `npm run build` runs `scripts/seo-check.mjs` afterwards. It fails the build on a
+  missing title, description, canonical, H1, alt text, broken internal link or invalid JSON-LD.
+  `STRICT=1 npm run build` also fails while `SITE_URL` is still the placeholder.
+- **IndexNow (Bing, Yandex…):** after deploying, `npm run indexnow` sends every sitemap URL.
+- Favicons and share images: `npm run icons`.
+- Owner checklist (Google Business Profile, reviews, directories, social calendar): `docs/owner-kit.md`.
+
 Sunday timing and the "please call ahead" note are set in `hours` / `hoursNote` in `business.js`.
 
 ## How it's built

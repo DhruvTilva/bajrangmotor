@@ -3,9 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Bajrang Motors Rajula | Car Repair, 3D Wheel Alignment &amp; Tyre Shop | બજરંગ મોટર્સ</title>
+  <title>Bajrang Motors, Rajula | Car Repair, 3D Wheel Alignment &amp; Tyres</title>
   <meta name="description" content="Bajrang Motors, Rajula: car repair, 3D wheel alignment, wheel balancing &amp; tyres on Jafrabad Road for {{legacy.years}}+ years. Call {{phone.display}}." />
   <link rel="canonical" href="{{siteUrl}}/" />
+  <link rel="alternate" hreflang="en" href="{{siteUrl}}/" />
+  <link rel="alternate" hreflang="gu" href="{{siteUrl}}/gu/" />
+  <link rel="alternate" hreflang="x-default" href="{{siteUrl}}/" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="theme-color" content="#0b0d10" />
 
@@ -48,6 +51,7 @@
     setTimeout(function () { if (!document.documentElement.classList.contains('app-ready')) document.documentElement.classList.remove('motion'); }, 5000);
   </script>
   <!-- @structured-data -->
+  <!-- @head-extra -->
   <script type="module" src="/src/main.js"></script>
 </head>
 <body>
@@ -75,7 +79,7 @@
       <a href="#visit" data-i18n="nav.visit">Visit</a>
     </nav>
     <div class="nav__actions">
-    <button class="lang-toggle" type="button" data-lang-toggle aria-pressed="false" aria-label="ગુજરાતીમાં જુઓ (Switch to Gujarati)">
+    <button class="lang-toggle" type="button" data-lang-toggle aria-pressed="false" aria-label="EN ગુજરાતી: ગુજરાતીમાં જુઓ (switch to Gujarati)">
       <span class="lang-toggle__opt lang-toggle__opt--en">EN</span><span class="lang-toggle__opt lang-toggle__opt--gu" lang="gu">ગુજરાતી</span>
       <span class="lang-hint" aria-hidden="true"><b lang="gu">ગુજરાતીમાં વાંચો</b><i>Read in Gujarati</i></span>
     </button>
@@ -97,6 +101,7 @@
       <a href="#services" data-i18n="menu.services"><small>03</small>Services</a>
       <a href="#workshop" data-i18n="menu.workshop"><small>04</small>Workshop</a>
       <a href="#visit" data-i18n="menu.visit"><small>05</small>Visit</a>
+      <a href="/car-care/" data-i18n="menu.guides"><small>06</small>Car-care guides</a>
     </nav>
     <div class="menu__contact">
       <a href="tel:{{phone.tel}}">{{phone.display}}</a>
@@ -114,7 +119,7 @@
           <img src="/media/garage-front-sm.webp" srcset="/media/garage-front-sm.webp 720w, /media/garage-front.webp 1600w" sizes="100vw" alt="Front of Bajrang Motors, the blue car repair workshop on Jafrabad Road, Rajula, with its Gujarati name board" fetchpriority="high" decoding="async" width="1600" height="1626" />
         </div>
         <div class="hero__closeup" data-hero-closeup>
-          <img src="/media/alignment-rig.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1600" height="1200" />
+          <img src="/media/alignment-rig-sm.webp" srcset="/media/alignment-rig-sm.webp 720w, /media/alignment-rig.webp 1600w" sizes="100vw" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1600" height="1200" />
         </div>
         <div class="hero__grade"></div>
         <div class="hero__lamp" data-hero-lamp><i class="hero__tube"></i><i class="hero__cone"></i></div>
@@ -442,6 +447,9 @@
           <a class="link-card" href="{{links.justdial}}" target="_blank" rel="noopener" aria-label="Justdial: Bajrang Motors listing and ratings (opens in a new tab)" data-reveal data-cursor="Open">
             <span class="link-card__k">Justdial</span><span class="link-card__t" data-i18n="trust.justdial">Listing &amp; ratings</span><span class="link-card__arrow" aria-hidden="true">↗</span>
           </a>
+          <a class="link-card link-card--review" href="{{reviewLink}}" target="_blank" rel="noopener" aria-label="Write a Google review for Bajrang Motors (opens in a new tab)" data-review data-reveal data-cursor="Review">
+            <span class="link-card__k">Been here?</span><span class="link-card__t" data-i18n="trust.review">Write a Google review</span><span class="link-card__arrow" aria-hidden="true">↗</span>
+          </a>
           <a class="link-card" href="{{links.facebook}}" target="_blank" rel="noopener" aria-label="Facebook: Bajrang Motors workshop page (opens in a new tab)" data-reveal data-cursor="Open">
             <span class="link-card__k">Facebook</span><span class="link-card__t" data-i18n="trust.facebook">Workshop page</span><span class="link-card__arrow" aria-hidden="true">↗</span>
           </a>
@@ -500,7 +508,7 @@
         </address>
         <dl class="visit__facts" data-reveal>
           <div><dt data-i18n="visit.phone">Phone</dt><dd><a href="tel:{{phone.tel}}">{{phone.display}}</a><a href="tel:{{phoneAlt.tel}}">{{phoneAlt.display}}</a></dd></div>
-          <div><dt data-i18n="visit.hours">Hours</dt><dd data-i18n="visit.hoursValue">{{hours.days}}<br/>{{hours.time}}<small>{{hoursNote}}</small></dd></div>
+          <div><dt data-i18n="visit.hours">Hours</dt><dd><span data-i18n="visit.hoursValue">{{hours.days}}<br/>{{hours.time}}<small>{{hoursNote}}</small></span><span class="open-status" data-open-status></span></dd></div>
           <div><dt data-i18n="visit.email">Email</dt><dd><a href="mailto:{{email}}">{{email}}</a></dd></div>
         </dl>
         <div class="btn-row" data-reveal>
@@ -525,7 +533,7 @@
       </header>
       <div class="film__frame" data-reveal-photo>
         <video class="film__video" data-film-video muted loop playsinline autoplay preload="none"
-          poster="/media/film/bajrang-motors-transformation-poster.jpg"
+          poster="/media/film/bajrang-motors-transformation-poster.webp"
           data-src="/media/film/bajrang-motors-transformation.mp4"
           data-src-small="/media/film/bajrang-motors-transformation-720p.mp4"
           aria-label="Film: a damaged white hatchback arrives at Bajrang Motors, is inspected and restored, and drives off at sunset."></video>
@@ -651,6 +659,7 @@
         <p data-i18n="footer.hoursValue">{{hours.days}}<br/>{{hours.time}}<br/><small>{{hoursNote}}</small></p>
       </div>
     </div>
+    <!-- @footer-nav -->
     <div class="footer__base">
       <span data-i18n="footer.copy">© {{year}} {{name}}, {{address.city}}</span>
       <span data-i18n="footer.credits"><a href="/credits.html">Credits</a> · Website by <a href="{{developer.url}}" target="_blank" rel="noopener" aria-label="{{developer.name}} on GitHub (opens in a new tab)">{{developer.name}}</a></span>

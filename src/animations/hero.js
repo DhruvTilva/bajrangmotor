@@ -39,7 +39,6 @@ export function initHero(car) {
   const photo = hero.querySelector('[data-hero-photo]');
   const photoImg = photo.querySelector('img');
   const lamp = hero.querySelector('[data-hero-lamp]');
-  const lines = hero.querySelectorAll('.hero__title .line > span');
   const fades = hero.querySelectorAll('[data-hero-fade]');
 
   // ── Intro ──────────────────────────────────────────────────────────────────
@@ -59,8 +58,6 @@ export function initHero(car) {
     });
   };
 
-  // Lines start hidden via CSS; hand the transform over to GSAP.
-  gsap.set(lines, { y: 0, yPercent: 110 });
   applyDrive();
 
   const intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
@@ -75,7 +72,6 @@ export function initHero(car) {
     .to(car, { '--pitch': 1.4, '--lift': 2, duration: 0.45, ease: 'power2.in' }, 1.95)
     .to(car, { '--pitch': 0, '--lift': 0, duration: 1.1, ease: 'elastic.out(1, 0.35)' }, 2.4)
     .to(car, { '--lights': 0.55, duration: 1 }, 2.6)
-    .to(lines, { yPercent: 0, duration: 1.1, ease: 'power4.out', stagger: 0.1 }, 1.25)
     .to(fades, { opacity: 1, duration: 1, stagger: 0.12 }, 0.5);
 
   // ── Pointer parallax (CSS `translate`, so it composes with GSAP transforms) ─

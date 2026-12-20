@@ -1,133 +1,19 @@
 import { defineConfig } from 'vite';
 import { readFile, writeFile } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
-import { resolve as resolvePath } from 'node:path';
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve as resolvePath, join } from 'node:path';
 import { business, whatsappUrl, hoursNote, SITE_URL } from './src/data/business.js';
-import { coreServices, carBrands } from './src/data/services.js';
-import { faq } from './src/data/faq.js';
+import { carBrands } from './src/data/services.js';
+import { generateSite, sitemapXml, injectHomeSections, homeStructuredData, footerNav } from './scripts/site/pages.js';
 
+const root = process.cwd();
 const buildDate = new Date().toISOString().slice(0, 10);
-const abs = (path) => `${SITE_URL}${path}`;
-const escHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-// Google Maps listing id (the "0x…:0x…" pair in the embed URL): its second half is the listing's CID.
-const cidHex = business.links.mapEmbed.match(/!1s0x[0-9a-f]+%3A(0x[0-9a-f]+)/i)?.[1];
-const mapsListing = cidHex ? `https://maps.google.com/?cid=${BigInt(cidHex)}` : business.links.maps;
+// Writes /gu/, /services/*, /car-care/* and 404.html before Vite reads its inputs.
+const pages = generateSite(root);
+const videoDate = '2026-10-27'; // first published with the site
 
-// ── Structured data (JSON-LD) ────────────────────────────────────────────────
-// Built from the same data as the page, so names, phones, hours and FAQ text can't drift apart.
-function structuredData() {
-  const id = abs('/#business');
-  const tel = (p) => p.tel;
-  const business_ = {
-    '@type': 'AutoRepair',
-    '@id': id,
-    name: business.name,
-    alternateName: [business.nameGujarati, `${business.name} ${business.address.city}`],
-    url: abs('/'),
-    logo: { '@type': 'ImageObject', url: abs('/brand/bajrang-motors-logo.png'), width: 2352, height: 480 },
-    image: [
-      abs('/og-image.jpg'),
-      abs('/media/garage-front.webp'),
-      abs('/media/garage-forecourt.webp'),
-      abs('/media/alignment-rig.webp'),
-      abs('/media/tyre-bay.webp'),
-    ],
-    description: `${business.name} is a car repair workshop on Jafrabad Road, Rajula, Gujarat, serving Rajula for ${business.legacy.years}+ years with computerised 3D wheel alignment, wheel balancing, tyre changing and puncture repair, and general car repair and service.`,
-    telephone: tel(business.phone),
-    email: business.email,
-    contactPoint: [business.phone, business.phoneAlt].map((p) => ({
-      '@type': 'ContactPoint',
-      telephone: tel(p),
-      contactType: 'customer service',
-      areaServed: 'IN',
-      availableLanguage: ['gu', 'hi', 'en'],
-    })),
-    priceRange: '₹₹',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: `${business.address.street}, ${business.address.landmark}`,
-      addressLocality: business.address.city,
-      addressRegion: business.address.state,
-      postalCode: business.address.pin,
-      addressCountry: 'IN',
-    },
-    geo: { '@type': 'GeoCoordinates', latitude: business.geo.lat, longitude: business.geo.lng },
-    hasMap: mapsListing,
-    areaServed: [
-      ...business.areaServed.map((name, i) => ({ '@type': i < 2 ? 'City' : 'Place', name })),
-      { '@type': 'AdministrativeArea', name: `${business.district} district` },
-    ],
-    openingHoursSpecification: [
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-        opens: '08:00',
-        closes: '20:00',
-      },
-    ],
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: `Car services at ${business.name}, ${business.address.city}`,
-      itemListElement: coreServices.map((s) => ({
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: s.title,
-          description: s.body,
-          provider: { '@id': id },
-          areaServed: { '@type': 'City', name: business.address.city },
-        },
-      })),
-    },
-    sameAs: [business.links.facebook, business.links.justdial],
-  };
-  const website = {
-    '@type': 'WebSite',
-    '@id': abs('/#website'),
-    url: abs('/'),
-    name: business.name,
-    alternateName: [business.nameGujarati, `${business.name} ${business.address.city}`],
-    inLanguage: ['en-IN', 'gu-IN'],
-    publisher: { '@id': id },
-  };
-  const faqPage = {
-    '@type': 'FAQPage',
-    '@id': abs('/#faq'),
-    mainEntity: faq.map((f) => ({
-      '@type': 'Question',
-      name: f.q,
-      acceptedAnswer: { '@type': 'Answer', text: f.a },
-    })),
-  };
-  const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': [business_, website, faqPage] });
-  return `<script type="application/ld+json">\n${json.replace(/</g, '\\u003c')}\n</script>`;
-}
-
-// ── Build-time sections ─────────────────────────────────────────────────────
-const faqHtml = () =>
-  faq
-    .map(
-      (f, i) => `<details class="faq__item" data-reveal>
-          <summary><h3 class="faq__q" data-i18n="faq.q${i + 1}">${escHtml(f.q)}</h3><i class="faq__icon" aria-hidden="true"></i></summary>
-          <p class="faq__a" data-i18n="faq.a${i + 1}">${escHtml(f.a)}</p>
-        </details>`,
-    )
-    .join('\n        ');
-
-const servicesHtml = () =>
-  coreServices
-    .map(
-      (s, i) => `<article class="care-card svc-card" data-reveal>
-          <p class="care-card__num">${String(i + 1).padStart(2, '0')}</p>
-          <h3 class="care-card__title svc-card__title" data-i18n="svc.${s.id}.t">${escHtml(s.title)}</h3>
-          <p class="care-card__body svc-card__body" data-i18n="svc.${s.id}.p">${escHtml(s.body)}</p>
-        </article>`,
-    )
-    .join('\n        ');
-
-// Replaces {{path.to.value}} tokens with values from src/data/business.js, so contact details
-// live in one file but still ship as plain, crawlable HTML. Also fills the build-time sections.
+// ── {{tokens}} → values from src/data/business.js ───────────────────────────
 const context = {
   ...business,
   whatsappUrl,
@@ -135,6 +21,7 @@ const context = {
   siteUrl: SITE_URL,
   buildDate,
   carBrands: carBrands.join(', '),
+  reviewLink: business.reviewUrl || business.links.maps,
   year: new Date().getFullYear(),
 };
 const lookup = (path) => path.split('.').reduce((obj, key) => obj?.[key], context);
@@ -145,42 +32,86 @@ const fillTokens = (text, escape = true) =>
     return escape ? String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;') : String(value);
   });
 
-// Crawl files kept in public/ with {{siteUrl}} tokens, filled on build and in dev.
-const crawlFiles = { '/sitemap.xml': 'application/xml; charset=utf-8', '/robots.txt': 'text/plain; charset=utf-8' };
+// Verification tags and (optional) Google Analytics 4, only when configured in business.js.
+function headExtra() {
+  const tags = [];
+  if (business.verification.google) tags.push(`<meta name="google-site-verification" content="${business.verification.google}" />`);
+  if (business.verification.bing) tags.push(`<meta name="msvalidate.01" content="${business.verification.bing}" />`);
+  const id = business.analytics.ga4;
+  if (id)
+    tags.push(
+      `<script async src="https://www.googletagmanager.com/gtag/js?id=${id}"></script>`,
+      `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${id}');</script>`,
+    );
+  return tags.join('\n  ');
+}
 
-function businessTokens() {
+// Crawl files: served from the site root, built from the page list.
+const robotsTemplate = readFileSync(join(root, 'scripts/site/robots.txt'), 'utf8');
+const virtualFiles = {
+  '/sitemap.xml': ['application/xml; charset=utf-8', () => sitemapXml(pages)],
+  '/robots.txt': ['text/plain; charset=utf-8', () => fillTokens(robotsTemplate, false)],
+  [`/${business.indexNowKey}.txt`]: ['text/plain; charset=utf-8', () => business.indexNowKey],
+};
+
+function site() {
   let outDir = 'dist';
   return {
-    name: 'business-tokens',
+    name: 'bajrang-site',
     configResolved(config) {
       outDir = resolvePath(config.root, config.build.outDir);
     },
     transformIndexHtml(html) {
       return fillTokens(
-        html
-          .replace('<!-- @structured-data -->', () => structuredData())
-          .replace('<!-- @faq -->', () => faqHtml())
-          .replace('<!-- @core-services -->', () => servicesHtml()),
+        injectHomeSections(html)
+          .replace('<!-- @footer-nav -->', () => footerNav())
+          .replace('<!-- @structured-data -->', () => homeStructuredData('en', videoDate))
+          .replace('<!-- @structured-data:gu -->', () => homeStructuredData('gu', videoDate))
+          .replace('<!-- @head-extra -->', () => headExtra()),
       );
     },
     configureServer(server) {
-      server.middlewares.use(async (req, res, next) => {
-        const type = crawlFiles[req.url];
-        if (!type) return next();
-        res.setHeader('Content-Type', type);
-        res.end(fillTokens(await readFile(`public${req.url}`, 'utf8'), false));
+      server.middlewares.use((req, res, next) => {
+        const file = virtualFiles[req.url];
+        if (!file) return next();
+        res.setHeader('Content-Type', file[0]);
+        res.end(file[1]());
       });
     },
+    configurePreviewServer(server) {
+      // Before static files: canonical trailing slash for page folders, cache headers.
+      server.middlewares.use((req, res, next) => {
+        const [pathname, query] = req.url.split('?');
+        if (!pathname.endsWith('/') && !pathname.includes('.') && existsSync(join(outDir, pathname, 'index.html'))) {
+          res.statusCode = 301;
+          res.setHeader('Location', `${pathname}/${query ? `?${query}` : ''}`);
+          return res.end();
+        }
+        if (pathname.startsWith('/assets/')) res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+        else if (/\.(webp|jpg|png|svg|ico|mp4|glb)$/.test(pathname)) res.setHeader('Cache-Control', 'public, max-age=604800');
+        res.setHeader('X-Content-Type-Options', 'nosniff');
+        res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+        next();
+      });
+      // After static files and the HTML fallback (which rewrites /x/ to /x/index.html):
+      // anything that still matches no file is a real 404 with the 404 page.
+      return () =>
+        server.middlewares.use(async (req, res, next) => {
+          const pathname = decodeURIComponent(req.url.split('?')[0]);
+          if (pathname.endsWith('.html') && existsSync(join(outDir, pathname))) return next();
+          res.statusCode = 404;
+          res.setHeader('Content-Type', 'text/html; charset=utf-8');
+          res.end(await readFile(join(outDir, '404.html'), 'utf8'));
+        });
+    },
     async closeBundle() {
-      for (const file of Object.keys(crawlFiles)) {
-        const path = `${outDir}${file}`;
-        if (existsSync(path)) await writeFile(path, fillTokens(await readFile(path, 'utf8'), false));
-      }
+      if (!existsSync(outDir)) return;
+      for (const [file, [, make]] of Object.entries(virtualFiles)) await writeFile(join(outDir, file), make());
     },
   };
 }
 
-// Preloads the Latin display font (hero heading) once the build knows its hashed file name.
+// Preloads the Latin display font (English headings) once the build knows its hashed file name.
 function preloadFonts() {
   return {
     name: 'preload-fonts',
@@ -188,7 +119,7 @@ function preloadFonts() {
     transformIndexHtml: {
       order: 'post',
       handler(html, ctx) {
-        if (!ctx.bundle) return html;
+        if (!ctx.bundle || /<html[^>]*lang="gu"/.test(html)) return html;
         const fonts = Object.keys(ctx.bundle).filter((f) => /archivo-latin-wdth-normal-[\w-]+\.woff2$/.test(f));
         return {
           html,
@@ -204,10 +135,17 @@ function preloadFonts() {
 }
 
 const siteHost = new URL(SITE_URL).hostname;
+const input = Object.fromEntries(
+  [...pages.map((p) => p.file), 'credits.html'].map((f) => [
+    f.replace(/\/?index\.html$/, '').replace(/\.html$/, '').replace(/\//g, '-') || 'main',
+    resolvePath(root, f),
+  ]),
+);
 
 export default defineConfig({
-  plugins: [businessTokens(), preloadFonts()],
+  appType: 'mpa',
+  plugins: [site(), preloadFonts()],
   server: { port: 5173 },
   preview: { allowedHosts: ['bajrangmotor.onrender.com', siteHost, `www.${siteHost}`] },
-  build: { rollupOptions: { input: { main: 'index.html', credits: 'credits.html' } } },
+  build: { rollupOptions: { input }, sourcemap: !!process.env.SOURCEMAP },
 });

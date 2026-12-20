@@ -1,0 +1,6 @@
+# Bajrang Motors, Rajula
+# All search engines and AI search/answer crawlers may read the whole site.
+User-agent: *
+Allow: /
+
+Sitemap: {{siteUrl}}/sitemap.xml

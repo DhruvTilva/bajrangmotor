@@ -1,5 +1,0 @@
-# Bajrang Motors, Rajula. The sitemap URL is filled in from SITE_URL (src/data/business.js) at build time.
-User-agent: *
-Allow: /
-
-Sitemap: {{siteUrl}}/sitemap.xml

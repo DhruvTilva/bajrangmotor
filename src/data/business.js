@@ -24,6 +24,7 @@ const mapPin = '21.017625,71.4359626';
 export const business = {
   name: 'Bajrang Motors',
   nameGujarati: 'બજરંગ મોટર્સ',
+  nameHindi: 'बजरंग मोटर्स',
 
   // Provided by the owner. Shown in the hero badge, the garage section and the footer.
   legacy: {
@@ -90,6 +91,19 @@ export const business = {
     // Hosted enquiry form from the previous site (formsubmit.co).
     enquiryForm: 'https://formsubmit.co/el/jafuta',
   },
+
+  // Google review link. Best: the owner's "Ask for reviews" link from Google Business Profile
+  // (https://g.page/r/…/review). Until then it opens the Google Maps listing.
+  reviewUrl: '',
+
+  // Measurement. Leave empty to load nothing.
+  //   ga4: Google Analytics 4 measurement id, e.g. 'G-XXXXXXXXXX'
+  //   google / bing: the content="" value of each site-verification meta tag
+  analytics: { ga4: '' },
+  verification: { google: '', bing: '' },
+
+  // IndexNow key (public by design: it is served as /<key>.txt). Used by `npm run indexnow`.
+  indexNowKey: '7c1e5b2a9f3d4e8b6a0c2d4f6e8a1b3c',
 
   developer: { name: 'Byte Crafter', url: 'https://www.github.com/DhruvTilva' },
 };

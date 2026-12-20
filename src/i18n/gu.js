@@ -17,7 +17,7 @@ const g = b.gu;
 const years = b.legacy.years;
 const tel = (p) => `<a href="tel:${p.tel}">${p.display}</a>`;
 
-export const title = `${g.name} રાજુલા | કાર રીપેર, 3D વ્હીલ અલાઈનમેન્ટ અને ટાયર | Bajrang Motors`;
+export const title = `${g.name}, રાજુલા | કાર રીપેર, 3D વ્હીલ અલાઈનમેન્ટ અને ટાયર`;
 
 export const page = {
   // Navigation
@@ -33,6 +33,7 @@ export const page = {
   'menu.services': '<small>03</small>સેવાઓ',
   'menu.workshop': '<small>04</small>વર્કશોપ',
   'menu.visit': '<small>05</small>મુલાકાત',
+  'menu.guides': '<small>06</small>ગાડીની સંભાળ',
   'menu.address': `${g.street}, ${g.city}`,
 
   // Hero
@@ -127,6 +128,7 @@ export const page = {
   'trust.maps': 'રિવ્યુ અને ફોટા',
   'trust.justdial': 'લિસ્ટિંગ અને રેટિંગ',
   'trust.facebook': 'વર્કશોપનું પેજ',
+  'trust.review': 'Google પર રિવ્યુ લખો',
   'trust.help': 'આટલું કરશો તો ઝડપથી મદદ થશે',
   'trust.t1': '<b>ક્યારે થાય છે તે નોંધો.</b> સ્પીડમાં, બ્રેક મારતી વખતે, વળતી વખતે, કે ઠંડી ગાડી ચાલુ કરતી વખતે?',
   'trust.t2': '<b>સાંભળો અને જુઓ.</b> અવાજ, વાસ, ડેશબોર્ડ પરની લાઈટ. બધું જ જણાવો.',
@@ -206,4 +208,8 @@ export const ui = {
   'Worth mentioning when you call': 'ફોન પર આ જરૂર જણાવો',
   'Ask about this': 'આ વિશે પૂછો',
   'Illustration · not our workshop': 'ઉદાહરણ ફોટો · અમારું વર્કશોપ નથી',
+  // Live opening status
+  'Open now': 'હમણાં ખુલ્લું છે',
+  'Closed now': 'હમણાં બંધ છે',
+  'Sunday: half day, call first': 'રવિવાર: અડધો દિવસ, પહેલા ફોન કરો',
 };
