@@ -3,6 +3,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { createRoad } from '../components/road.js';
 import { finePointer } from '../components/pointer.js';
 import { HEADING } from '../components/car.js';
+import { setText } from '../i18n/lang.js';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // CLOSING — two versions of the final scene:
@@ -101,7 +102,7 @@ export function initDrive() {
       const { startDrive } = await import('../scene/drive.js');
       drive = await startDrive(canvas, {
         onShot: (name, i) => {
-          shotEl.textContent = name;
+          setText(shotEl, name);
           indexEl.textContent = String(i + 1).padStart(2, '0');
         },
       });

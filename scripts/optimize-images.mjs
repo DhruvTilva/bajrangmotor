@@ -1,5 +1,7 @@
 // Turns the original workshop photos in /image into graded, web-ready WebP files in /public/media.
-// Run `npm run images` after replacing or adding a photo.
+// Run `npm run images` after replacing or adding a photo, or `npm run images -- tyre-bay pit`
+// to rebuild only the named outputs. Entries whose source file is missing are skipped, so their
+// existing WebP in /public/media is kept.
 //
 // Every photo goes through the same steps so they read as one set:
 //   1. number plates blurred (privacy: customers' cars)
@@ -8,6 +10,7 @@
 //      warm highlights, slightly richer colour, soft vignette
 import sharp from 'sharp';
 import { mkdir } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 
 const OUT = 'public/media';
 
@@ -15,11 +18,33 @@ const OUT = 'public/media';
 // plates: [left, top, width, height] in the original file's pixels (before crop)
 const photos = [
   { name: 'garage-front', src: 'image/garage-front.png', widths: [720, 1600], plates: [[16, 338, 40, 28]] },
-  { name: 'garage-forecourt', src: 'image/garage-forecourt.png', widths: [900], plates: [[172, 204, 34, 20]] },
-  { name: 'roadside-sign', src: 'image/1maingate.jpg', crop: [4, 14, 774, 482], widths: [1100] },
-  { name: 'alignment-rig', src: 'image/2wheelalignment.jpg', widths: [720, 1600] },
-  { name: 'engine-bay', src: 'image/3engine works.jpg', widths: [720, 1400], plates: [[490, 355, 118, 90]] },
-  { name: 'tyre-bay', src: 'image/4 balancing.jpg', widths: [720, 1200] },
+  // 4x AI upscale (Real-ESRGAN x4plus) of the original 428x354 photo, which is in git history as
+  // image/garage-forecourt.png. Already clean, so it skips the denoise step.
+  { name: 'garage-forecourt', src: 'image/garage-forecourt-hd.png', crop: [0, 18, 1712, 1398], widths: [900, 1920], plates: [[680, 810, 150, 92]], denoise: false },
+  // The new roadside board (Nov 2026), cropped from the portrait shot to the board and its posts.
+  { name: 'roadside-sign', src: 'image/IMG_20261107_152741698.jpg', crop: [137, 734, 2935, 2355], widths: [1100] },
+  { name: 'alignment-rig', src: 'image/IMG_20261107_154902018.jpg', widths: [720, 1600] },
+  { name: 'engine-bay', src: 'image/IMG_20261107_153214533.jpg', widths: [720, 1400] },
+  // Cropped to the balancer and wheel; trims the helper's arm on the right edge.
+  { name: 'tyre-bay', src: 'image/IMG_20261107_153434553.jpg', crop: [650, 0, 2890, 3072], widths: [720, 1200] },
+  // Plate and the windscreen name sticker blurred.
+  { name: 'inspection-pit', src: 'image/IMG_20261107_154831155.jpg', widths: [1000], plates: [[1370, 790, 460, 145], [1430, 85, 320, 75]] },
+  { name: 'repair-bay', src: 'image/IMG_20261107_153725288.jpg', widths: [1000], plates: [[2555, 1350, 290, 90]] },
+  // 2x AI upscale (Real-ESRGAN x4plus, scaled down) of image/4 balancing.jpg: the full machine line.
+  // The UPI payment QR on the counter is blurred.
+  { name: 'machine-line', src: 'image/machine-line-hd.png', crop: [0, 300, 2154, 1700], widths: [900, 1800], plates: [[0, 1540, 260, 500]], denoise: false },
+
+  // Service explorer illustrations: licensed stock photos from Wikimedia Commons (NOT taken at
+  // the garage; labelled "Illustration" on the page). Sources and credits: image/stock/credits.json
+  // and credits.html. All cropped to 16:10.
+  { name: 'svc-alignment', src: 'image/stock/alignment.jpg', crop: [0, 80, 1280, 800], widths: [800] },
+  { name: 'svc-balancing', src: 'image/stock/balancing.jpg', crop: [60, 0, 1152, 720], widths: [800] },
+  { name: 'svc-tyres', src: 'image/stock/tyres.jpg', crop: [0, 100, 1280, 800], widths: [800] },
+  { name: 'svc-suspension', src: 'image/stock/suspension.jpg', crop: [0, 1080, 1280, 800], widths: [800] },
+  { name: 'svc-engine', src: 'image/stock/engine.jpg', crop: [0, 790, 1280, 800], widths: [800] },
+  { name: 'svc-battery', src: 'image/stock/battery.jpg', crop: [0, 26, 1280, 800], widths: [800] },
+  { name: 'svc-oil', src: 'image/stock/oil.jpg', crop: [0, 26, 1280, 800], widths: [800] },
+  { name: 'svc-accident', src: 'image/stock/accident.jpg', crop: [0, 26, 1280, 800], widths: [800] },
 ];
 
 const GRADE = {
@@ -36,10 +61,13 @@ const GRADE = {
 async function blurPlates(input, plates) {
   const base = sharp(input);
   const { width, height } = await base.metadata();
-  const blurred = await sharp(input).blur(14).toBuffer();
+  // Scale blur and feather with the source size so plates in full-size phone photos stay unreadable.
+  const sigma = Math.max(14, Math.round(width / 80));
+  const feather = Math.max(3, Math.round(width / 500));
+  const blurred = await sharp(input).blur(sigma).toBuffer();
   const mask = Buffer.from(
-    `<svg width="${width}" height="${height}"><defs><filter id="f"><feGaussianBlur stdDeviation="3"/></filter></defs>` +
-      plates.map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="#fff" filter="url(#f)"/>`).join('') +
+    `<svg width="${width}" height="${height}"><defs><filter id="f"><feGaussianBlur stdDeviation="${feather}"/></filter></defs>` +
+      plates.map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${feather + 1}" fill="#fff" filter="url(#f)"/>`).join('') +
       '</svg>',
   );
   const maskedBlur = await sharp(blurred).composite([{ input: mask, blend: 'dest-in' }]).png().toBuffer();
@@ -94,15 +122,25 @@ function grade(data, width, height, channels) {
 
 await mkdir(OUT, { recursive: true });
 
+const only = process.argv.slice(2);
+const unknown = only.filter((n) => !photos.some((p) => p.name === n));
+if (unknown.length) throw new Error(`Unknown photo name(s): ${unknown.join(', ')}`);
+
 for (const p of photos) {
+  if (only.length && !only.includes(p.name)) continue;
+  if (!existsSync(p.src)) {
+    console.warn(`skipped ${p.name}: ${p.src} not found (keeping the existing WebP)`);
+    continue;
+  }
   let source = p.src;
   if (p.plates) source = await blurPlates(p.src, p.plates);
   for (const w of p.widths) {
-    let img = sharp(source).median(3); // phone-photo noise
+    let img = p.denoise === false ? sharp(source) : sharp(source).median(3); // phone-photo noise
     if (p.crop) {
       const [left, top, width, height] = p.crop;
       img = img.extract({ left, top, width, height });
     }
+    if (p.brightness) img = img.modulate({ brightness: p.brightness });
     img = img.resize({ width: w, kernel: 'lanczos3', withoutEnlargement: false }).sharpen({ sigma: 0.9, m1: 0.6, m2: 2 });
     const { data, info } = await img.removeAlpha().raw().toBuffer({ resolveWithObject: true });
     grade(data, info.width, info.height, info.channels);

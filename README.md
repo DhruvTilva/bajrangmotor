@@ -1,6 +1,6 @@
 # Bajrang Motors
 
-The website for **Bajrang Motors**, a car repair workshop at Hindorna Chokdi, Rajula, Gujarat.
+The website for **Bajrang Motors**, a car repair workshop on Jafrabad Road (Bus Stand to Hindorana Chokadi), Rajula, Gujarat.
 It tells one story: **from broken to back on the road.**
 
 ## Run it

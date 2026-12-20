@@ -590,3 +590,85 @@ html.motion .seal__ring { transform-box: border-box; transform-origin: 50% 50%; 
 .hero-points__star { color: #ffb08f !important; }
 .hero-points__star::before { background: rgba(255, 77, 31, 0.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 2.5l1.7 3.5 3.8.5-2.8 2.6.7 3.8L8 11.1l-3.4 1.8.7-3.8L2.5 6.5l3.8-.5z' fill='%23ff4d1f'/%3E%3C/svg%3E") center / 78% no-repeat !important; }
 @media (max-width: 760px) { .hero-points li { font-size: 0.98rem; } }
+
+/* ─── Language switch (EN / ગુજરાતી) ────────────────────────────────────── */
+.nav__actions { justify-self: end; display: flex; align-items: center; gap: 0.75rem; }
+.lang-toggle {
+  display: inline-flex; align-items: center; gap: 2px;
+  min-height: 46px;
+  padding: 3px;
+  border: 1px solid rgba(236, 232, 225, 0.35);
+  border-radius: 999px;
+  background: rgba(10, 12, 15, 0.35);
+  color: var(--c-muted);
+  font: 600 0.86rem/1 var(--f-label);
+  cursor: pointer;
+  transition: border-color 0.25s, color 0.25s;
+}
+.lang-toggle { position: relative; }
+.lang-toggle:hover { border-color: var(--c-text); color: var(--c-text); }
+
+/* First-visit hint (English mode only, until the switch is clicked) */
+.lang-toggle::before {
+  content: ''; position: absolute; inset: -1px; border-radius: inherit;
+  border: 1.5px solid var(--c-blue); opacity: 0; pointer-events: none;
+}
+html.motion:not(.is-gu) .lang-toggle.is-hint::before { animation: lang-ping 2.6s var(--ease-out) 1.6s infinite; }
+@keyframes lang-ping {
+  0% { opacity: 0.9; transform: scale(1); }
+  70%, 100% { opacity: 0; transform: scale(1.35, 1.6); }
+}
+html:not(.is-gu) .lang-toggle.is-hint { border-color: rgba(42, 166, 230, 0.6); }
+html:not(.is-gu) .lang-toggle.is-hint .lang-toggle__opt--gu { color: var(--c-text); }
+html.motion:not(.is-gu) .lang-toggle.is-hint .lang-toggle__opt--gu {
+  background: linear-gradient(100deg, transparent 30%, rgba(42, 166, 230, 0.45) 50%, transparent 70%) no-repeat;
+  background-size: 250% 100%;
+  animation: lang-shine 2.6s ease-in-out 1.6s infinite;
+}
+@keyframes lang-shine { 0% { background-position: 130% 0; } 55%, 100% { background-position: -30% 0; } }
+
+.lang-hint {
+  position: absolute; top: calc(100% + 14px); right: 0;
+  display: grid; gap: 2px; padding: 0.55rem 0.85rem; white-space: nowrap; text-align: left;
+  background: var(--c-blue); color: #000; border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  opacity: 0; visibility: hidden; transform: translateY(-6px);
+  transition: opacity 0.4s, transform 0.4s var(--ease-out), visibility 0s 0.4s;
+  pointer-events: none;
+}
+.lang-hint::before {
+  content: ''; position: absolute; bottom: 100%; right: 2.1rem;
+  border: 7px solid transparent; border-bottom-color: var(--c-blue);
+}
+.lang-hint b { font: 700 1rem/1.3 var(--f-gu); }
+.lang-hint i { font: 600 0.72rem/1.2 var(--f-label); font-style: normal; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.75; }
+html:not(.is-gu) .lang-toggle.is-hint-bubble .lang-hint {
+  opacity: 1; visibility: visible; transform: none;
+  transition: opacity 0.4s, transform 0.5s var(--ease-out), visibility 0s;
+}
+html.motion:not(.is-gu) .lang-toggle.is-hint-bubble .lang-hint { animation: lang-bob 1.8s ease-in-out 0.5s infinite; }
+@keyframes lang-bob { 50% { transform: translateY(4px); } }
+.lang-toggle:focus-visible { outline: 2px solid var(--c-blue); outline-offset: 3px; }
+.lang-toggle__opt { display: grid; place-items: center; min-height: 38px; padding: 0 0.85rem; border-radius: 999px; transition: background-color 0.25s, color 0.25s; }
+.lang-toggle__opt--en { letter-spacing: 0.08em; }
+.lang-toggle__opt--gu { font-size: 1rem; }
+html:not(.is-gu) .lang-toggle__opt--en,
+html.is-gu .lang-toggle__opt--gu { background: var(--c-blue); color: #000; }
+@media (max-width: 960px) {
+  .nav { grid-template-columns: 1fr auto auto; }
+  .lang-toggle { min-height: 40px; }
+  .lang-toggle__opt { min-height: 32px; padding: 0 0.65rem; }
+}
+@media (max-width: 560px) {
+  .nav { gap: 0.5rem; }
+  .nav__toggle { width: 40px; }
+  .lang-toggle { min-height: 38px; padding: 2px; }
+  .lang-toggle__opt { min-height: 32px; padding: 0 0.5rem; }
+  .lang-toggle__opt--en { font-size: 0.78rem; }
+  .lang-toggle__opt--gu { font-size: 0.86rem; }
+}
+/* Phones: the small "Motors / Gujarati name" stack makes room for the
+   language switch and menu button; the mark and BAJRANG stay. */
+@media (max-width: 480px) {
+  .brand__side { display: none; }
+}

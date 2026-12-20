@@ -6,6 +6,8 @@
 // Reduced motion: shows the final in-spec values, no animation.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { setText } from '../i18n/lang.js';
+
 const SWEEP = 180; // the dial is a half circle
 const ease = (t) => 1 - Math.pow(1 - t, 3);
 
@@ -31,7 +33,7 @@ function setupGauge(g) {
     const ok = v >= n('lo') && v <= n('hi');
     val.textContent = (v > 0 ? '+' : '') + v.toFixed(decimals);
     g.classList.toggle('is-off', !ok);
-    state.textContent = ok ? 'In spec' : 'Adjusting';
+    setText(state, ok ? 'In spec' : 'Adjusting');
   };
   return { draw, from: n('start'), to: n('end') };
 }
@@ -50,7 +52,7 @@ export function initRig({ animate = true } = {}) {
     gauges.forEach((g) => g.draw(g.to));
     grams.textContent = '0';
     bal.classList.remove('is-off');
-    bstate.textContent = 'Balanced';
+    setText(bstate, 'Balanced');
   };
   if (!animate) return finish();
 
@@ -73,7 +75,7 @@ export function initRig({ animate = true } = {}) {
       const g = t < 2.2 ? 35 : Math.max(0, Math.round(35 * (1 - (t - 2.2) / 1.2)));
       grams.textContent = g;
       bal.classList.toggle('is-off', g > 0);
-      bstate.textContent = g > 0 ? (t < 2.2 ? 'Measuring' : 'Fitting weight') : 'Balanced';
+      setText(bstate, g > 0 ? (t < 2.2 ? 'Measuring' : 'Fitting weight') : 'Balanced');
       weight.style.opacity = t > 2.2 ? 1 : 0;
       if (t < 3.8) raf = requestAnimationFrame(tick);
       else { running = false; finish(); }
@@ -83,7 +85,7 @@ export function initRig({ animate = true } = {}) {
   gauges.forEach((g) => g.draw(g.from));
   grams.textContent = '35';
   bal.classList.add('is-off');
-  bstate.textContent = 'Measuring';
+  setText(bstate, 'Measuring');
   new IntersectionObserver(([e]) => e.isIntersecting && run(), { threshold: 0.5 }).observe(rig);
   rig.addEventListener('pointerenter', run);
 }

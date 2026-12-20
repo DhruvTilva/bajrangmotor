@@ -1,7 +1,11 @@
 // Fonts (self-hosted via @fontsource)
 import '@fontsource-variable/archivo/wdth.css';
 import '@fontsource/jetbrains-mono/latin-400.css';
+import '@fontsource/anek-gujarati/gujarati-400.css'; // Gujarati body copy (car-care section)
+import '@fontsource/anek-gujarati/gujarati-500.css';
+import '@fontsource/anek-gujarati/gujarati-600.css';
 import '@fontsource/anek-gujarati/gujarati-700.css'; // Gujarati: Anek, pairs with the Archivo wordmark
+import '@fontsource/anek-gujarati/gujarati-800.css'; // headings: real heavy weight, so the browser never fakes bold
 
 import './styles/base.css';
 import './styles/components.css';
@@ -19,6 +23,8 @@ import { initNav } from './components/nav.js';
 import { initServices } from './components/services.js';
 import { initFilm } from './components/film.js';
 import { initRig } from './components/rig.js';
+import { initMachineLine } from './components/machines.js';
+import { initLang } from './i18n/lang.js';
 import { initCursor, initMagnetic, initLoupe, finePointer } from './components/pointer.js';
 import { initReveals } from './animations/reveals.js';
 import { initHero, staticHero } from './animations/hero.js';
@@ -82,6 +88,10 @@ if (motion) {
 initServices(document.querySelector('[data-explorer]'), { animate: motion });
 initFilm(document.querySelector('[data-film]'), { autoplay: motion });
 initRig({ animate: motion });
+initMachineLine();
+initLang();
+// Switching language changes text lengths, so pinned sections need re-measuring.
+document.addEventListener('langchange', () => requestAnimationFrame(() => ScrollTrigger.refresh()));
 initNav({ lenis });
 
 // Layout can shift once web fonts and lazy images arrive; re-measure pins.

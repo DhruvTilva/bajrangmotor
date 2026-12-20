@@ -7,12 +7,12 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 const phones = [
-  // Verified: painted on the roadside signboard (image/1maingate.jpg) and on the previous site.
+  // Verified: painted on the roadside signboard (image/IMG_20261107_152741698.jpg) and on the previous site.
   { display: '+91 98259 52459', tel: '+919825952459' },
   { display: '+91 99091 90316', tel: '+919909190316' },
 ];
 
-const mapsQuery = encodeURIComponent('Bajrang Motors, Hindorna Chokdi, Rajula, Gujarat 365560');
+const mapsQuery = encodeURIComponent('Bajrang Motors, Jafrabad Road, Rajula, Gujarat 365560');
 // Exact pin of the Google Maps listing (taken from the map embed used on the previous site).
 const mapPin = '21.017625,71.4359626';
 
@@ -26,14 +26,15 @@ export const business = {
     tagline: "Rajula's oldest & most trusted garage",
   },
 
+  // As written on the Google Maps listing (confirmed by the owner, Dec 2026).
   address: {
-    street: 'Hindorna Chokdi',
-    landmark: 'Opposite Balkrishna School',
+    street: 'Jafrabad Road, Bus Stand to Hindorana Chokadi',
+    landmark: 'Near Gigev Marbal',
     city: 'Rajula',
     state: 'Gujarat',
     pin: '365560', // from the previous site
     // Short location line shown in the hero and on the map.
-    area: 'Hindorna Road, Rajula',
+    area: 'Jafrabad Road, Rajula',
   },
 
   phone: phones[0],
@@ -46,6 +47,20 @@ export const business = {
   // Format: country code + number, digits only, e.g. '919825952459'.
   // When set, every "WhatsApp" button on the site appears automatically.
   whatsapp: '',
+
+  // Gujarati versions for the language switch (src/i18n/gu.js). Update them with the English ones.
+  gu: {
+    name: 'બજરંગ મોટર્સ',
+    street: 'જાફરાબાદ રોડ, બસ સ્ટેન્ડથી હિંડોરણા ચોકડી',
+    landmark: 'Gigev Marbal પાસે',
+    city: 'રાજુલા',
+    state: 'ગુજરાત',
+    area: 'જાફરાબાદ રોડ, રાજુલા',
+    tagline: 'રાજુલાનું સૌથી જૂનું અને ભરોસાપાત્ર ગેરેજ',
+    days: 'સોમવાર – શનિવાર',
+    time: 'સવારે 8:00 – રાત્રે 8:00',
+    hoursNote: 'રવિવારે અડધો દિવસ · આવતા પહેલા ફોન કરો',
+  },
 
   hours: {
     // Weekday timings from the previous site; Sunday confirmed by the owner.

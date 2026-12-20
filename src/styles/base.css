@@ -54,7 +54,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 ol, ul { margin: 0; padding: 0; list-style: none; }
 figure { margin: 0; }
 address { font-style: normal; }
-[lang='gu'] { font-family: var(--f-gu); font-weight: 700; }
+[lang='gu']:not(html) { font-family: var(--f-gu); font-weight: 700; }
 [hidden] { display: none !important; }
 
 ::selection { background: var(--c-blue); color: #000; }
@@ -154,3 +154,32 @@ section { position: relative; }
   :root { --nav-h: 64px; }
   .section-head--split { grid-template-columns: 1fr; }
 }
+
+/* ─── Gujarati mode (EN / ગુજરાતી switch, src/i18n/lang.js) ────────────────
+   Anek Gujarati first; its Gujarati-only subset lets Latin letters and digits
+   fall through to Archivo. Gujarati needs taller lines for its vowel signs and
+   no tracking, which would pull conjuncts apart. */
+html.is-gu {
+  --f-display: 'Anek Gujarati', 'Archivo Variable', 'Arial Narrow', system-ui, sans-serif;
+  --f-body: 'Anek Gujarati', 'Archivo Variable', system-ui, sans-serif;
+  --f-label: 'Anek Gujarati', 'Archivo Variable', system-ui, sans-serif;
+}
+html.is-gu body { line-height: 1.75; }
+/* Outline-only headline words become solid and muted in Gujarati: a stroke
+   traces the overlapping parts of each letter and vowel sign. */
+html.is-gu :is(.display em, .machine-line__title em) { color: rgba(236, 232, 225, 0.5); -webkit-text-stroke: 0; }
+html.is-gu .care__title em { color: var(--c-blue); }
+/* Never smear a missing weight: faked bold breaks Gujarati vowel signs. */
+html.is-gu, [lang='gu'] { font-synthesis: none; }
+html.is-gu :is(main, footer, .menu, .nav__links, .quickbar, .skip-link) * { letter-spacing: 0 !important; }
+/* Reveal lines hide their overflow (for the slide-up). Gujarati vowel signs
+   rise above and hang below the letters, so give the clip box room on both
+   sides and take it back with negative margins: nothing is cut, spacing stays. */
+html.is-gu .split-line,
+html.is-gu .hero__title .line { padding: 0.3em 0 0.2em; margin: -0.3em 0 -0.14em; }
+html.is-gu :is(.display, .hero__title, .journey__title, .closing__title, .machine-line__title, .panel__title, .stage h3) { line-height: 1.2; }
+html.is-gu .display { font-size: clamp(2.4rem, 6.2vw, 6.4rem); }
+html.is-gu .hero__title { font-size: clamp(2.4rem, 5.6vw, 6.2rem); line-height: 1.08; }
+@media (max-width: 760px) { html.is-gu .hero__title { font-size: clamp(2.3rem, 11.5vw, 4rem); } }
+/* The car-care section is Gujarati already; its English helper lines are only for English mode. */
+html.is-gu :is(.care__intro-en, .care-card__en, .care-tip i, .why-us__en, .why-us__list i) { display: none; }
