@@ -6,6 +6,11 @@
 // confirming with the owner before going live.
 // ─────────────────────────────────────────────────────────────────────────────
 
+// ── The site's public address. Replace YOUR-DOMAIN once the domain is bought
+// (e.g. 'https://bajrangmotor.com' or 'https://bajrangmotor.in'). No trailing slash.
+// Every absolute URL (canonical, Open Graph, JSON-LD, sitemap.xml, robots.txt) is built from it.
+export const SITE_URL = 'https://YOUR-DOMAIN';
+
 const phones = [
   // Verified: painted on the roadside signboard (image/IMG_20261107_152741698.jpg) and on the previous site.
   { display: '+91 98259 52459', tel: '+919825952459' },
@@ -43,10 +48,15 @@ export const business = {
   // From the previous site — confirm the inbox is still monitored.
   email: 'bajrangmotors5046@gmail.com',
 
-  // Leave empty until the owner confirms which number (if any) is on WhatsApp.
-  // Format: country code + number, digits only, e.g. '919825952459'.
-  // When set, every "WhatsApp" button on the site appears automatically.
-  whatsapp: '',
+  // WhatsApp number: country code + number, digits only. Every "WhatsApp" button links to wa.me/<this>.
+  whatsapp: '919825952459',
+
+  // Coordinates of the garage, from the Google Maps embed below (!3d = latitude, !2d = longitude).
+  geo: { lat: 21.0171429, lng: 71.4331066 },
+
+  // Towns the workshop serves (used in the structured data).
+  areaServed: ['Rajula', 'Jafrabad', 'Hindorana', 'Dungar'],
+  district: 'Amreli',
 
   // Gujarati versions for the language switch (src/i18n/gu.js). Update them with the English ones.
   gu: {
@@ -84,8 +94,6 @@ export const business = {
   developer: { name: 'Byte Crafter', url: 'https://www.github.com/DhruvTilva' },
 };
 
-export const whatsappUrl = business.whatsapp
-  ? `https://wa.me/${business.whatsapp}?text=${encodeURIComponent('Hello Bajrang Motors, I would like to ask about my car.')}`
-  : '';
+export const whatsappUrl = business.whatsapp ? `https://wa.me/${business.whatsapp}` : '';
 
 export const hoursNote = `${business.hours.sunday} · please call ahead`;

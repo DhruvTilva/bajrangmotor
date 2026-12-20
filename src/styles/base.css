@@ -135,6 +135,12 @@ address { font-style: normal; }
   white-space: nowrap;
 }
 
+/* Headings that carry their kicker line: the small keyword line and the big slogan
+   are one heading for search engines, but each part keeps its own look. */
+.heading { font: inherit; letter-spacing: normal; text-transform: none; }
+:where(.heading) > span { display: block; }
+.hero__title .hero__eyebrow { line-height: 1.6; text-shadow: none; font-variation-settings: 'wdth' 100; }
+
 /* Split-heading lines (created by JS) */
 .split-line { display: block; overflow: hidden; padding-bottom: 0.04em; margin-bottom: -0.04em; }
 .split-line > span { display: block; }

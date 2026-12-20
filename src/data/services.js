@@ -108,3 +108,52 @@ export const services = [
     signs: ['Panel or bumper damage', 'Car pulls after impact', 'Not sure where to start'],
   },
 ];
+
+// ─────────────────────────────────────────────────────────────────────────────
+// CORE SERVICES — the four services the workshop is known for. Rendered as the
+// "Car services in Rajula" cards under the explorer (vite.config.js) and listed in
+// the AutoRepair JSON-LD (hasOfferCatalog), so both always say the same thing.
+// Plain text only. `gu` is shown by the language switch.
+// ─────────────────────────────────────────────────────────────────────────────
+
+export const coreServices = [
+  {
+    id: 'alignment',
+    title: 'Computerised 3D Wheel Alignment',
+    body: 'Our 3D alignment machine uses cameras and wheel targets to measure camber, caster and toe on all four wheels, then sets them back to the car maker’s figures. Correct alignment stops the car pulling to one side, keeps the steering straight and makes tyres last longer. It is done on the alignment bay at our workshop on Jafrabad Road, Rajula.',
+    gu: {
+      title: 'કોમ્પ્યુટરાઈઝડ 3D વ્હીલ અલાઈનમેન્ટ',
+      body: 'અમારું 3D અલાઈનમેન્ટ મશીન કેમેરા અને વ્હીલ ટાર્ગેટથી ચારેય વ્હીલના કેમ્બર, કેસ્ટર અને ટો માપે છે અને ગાડીની કંપનીના માપ પ્રમાણે ફરી સેટ કરે છે. સાચું અલાઈનમેન્ટ ગાડીને એક બાજુ ખેંચાતી અટકાવે છે, સ્ટીયરીંગ સીધું રાખે છે અને ટાયર લાંબું ચલાવે છે. આ કામ રાજુલામાં જાફરાબાદ રોડ પરના અમારા વર્કશોપમાં થાય છે.',
+    },
+  },
+  {
+    id: 'balancing',
+    title: 'Wheel Balancing',
+    body: 'Each wheel is spun on a computerised balancer, which shows exactly where small weights must be fixed on the rim. Balanced wheels remove the shake you feel in the steering or seat at highway speed and reduce wear on bearings and suspension. We balance wheels for cars from Rajula and nearby villages every day.',
+    gu: {
+      title: 'વ્હીલ બેલેન્સીંગ',
+      body: 'દરેક વ્હીલને કોમ્પ્યુટરાઈઝડ બેલેન્સર પર ફેરવવામાં આવે છે, જે બતાવે છે કે રીમ પર ક્યાં નાનું વજન લગાવવું. બેલેન્સ કરેલા વ્હીલથી હાઈવે સ્પીડે સ્ટીયરીંગ કે સીટમાં લાગતી ધ્રુજારી દૂર થાય છે અને બેરીંગ તથા સસ્પેન્શન પર ઘસારો ઓછો થાય છે. રાજુલા અને આસપાસના ગામની ગાડીઓનું બેલેન્સીંગ અમે રોજ કરીએ છીએ.',
+    },
+  },
+  {
+    id: 'tyres',
+    title: 'Tyre Changing & Puncture Repair',
+    body: 'New tyres are fitted on our tyre-changer machines without scratching the rim, and punctures are found and repaired properly, not just plugged. A healthy tyre is your car’s only contact with the road, so worn tread, bulges and slow leaks should never wait. Drive in to our Rajula tyre bay for fitting, repair or a pressure check.',
+    gu: {
+      title: 'ટાયર બદલવા અને પંક્ચર રીપેર',
+      body: 'નવા ટાયર અમારા ટાયર ચેન્જર મશીન પર રીમને નુકસાન વગર ફીટ થાય છે, અને પંક્ચર શોધીને બરાબર રીપેર થાય છે. ટાયર જ ગાડીનો રસ્તા સાથેનો એકમાત્ર સંપર્ક છે, એટલે ઘસાયેલી ગ્રીપ, ફુલાવો કે ધીમું પંક્ચર ક્યારેય રાહ ન જોવડાવો. ટાયર ફીટીંગ, રીપેર કે હવા ચેક કરાવવા રાજુલાના અમારા વર્કશોપમાં આવો.',
+    },
+  },
+  {
+    id: 'repair',
+    title: 'General Car Repair & Service',
+    body: 'From engine trouble, suspension and steering parts to batteries, oil, filters and coolant, our mechanics handle the everyday repairs that keep a car reliable. Finding a fault early keeps a small job small and saves a bigger bill later. Everything is done under one roof at Bajrang Motors in Rajula.',
+    gu: {
+      title: 'કારનું સામાન્ય રીપેર અને સર્વિસ',
+      body: 'એન્જિનની તકલીફ, સસ્પેન્શન અને સ્ટીયરીંગ પાર્ટ્સથી લઈને બેટરી, ઓઈલ, ફિલ્ટર અને કૂલન્ટ સુધી, ગાડીને ભરોસાપાત્ર રાખતું રોજનું રીપેર અમારા મિકેનિક કરે છે. વહેલી તપાસથી નાનું કામ નાનું જ રહે છે અને પછીનો મોટો ખર્ચ બચે છે. બધું જ કામ રાજુલામાં બજરંગ મોટર્સમાં એક જ જગ્યાએ થાય છે.',
+    },
+  },
+];
+
+// Car makes the workshop regularly works on (shown under the service cards and in the FAQ).
+export const carBrands = ['Maruti Suzuki', 'Hyundai', 'Tata', 'Mahindra', 'Toyota', 'Honda', 'Kia'];

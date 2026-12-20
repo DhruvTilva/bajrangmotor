@@ -26,7 +26,18 @@ npm run preview   # serve the production build locally
 | Page text | `index.html` (`{{tokens}}` are filled from `business.js`) |
 | Photos | Put the original in `image/`, list it in `scripts/optimize-images.mjs`, run `npm run images` |
 
-To show WhatsApp buttons everywhere, set `whatsapp` in `business.js`.
+WhatsApp buttons link to `wa.me/<whatsapp>` from `business.js` (empty it to hide them).
+
+## SEO
+
+- **`SITE_URL`** at the top of `src/data/business.js` is the one place for the domain. Canonical,
+  Open Graph/Twitter tags, the JSON-LD, `sitemap.xml` and `robots.txt` are all built from it.
+- **Structured data** (AutoRepair + WebSite + FAQPage) is generated at build time in `vite.config.js`
+  from `business.js`, `services.js` (`coreServices`) and `faq.js`, so it always matches the page.
+- **FAQ** and the **service cards** under the explorer are edited in `src/data/faq.js` and
+  `coreServices` in `src/data/services.js` (English + Gujarati).
+- `public/sitemap.xml` / `public/robots.txt` hold `{{siteUrl}}` tokens, filled in on build and in dev.
+- Favicons and the 1200×630 share image: `npm run icons` (from `public/favicon.svg` and the garage photo).
 Sunday timing and the "please call ahead" note are set in `hours` / `hoursNote` in `business.js`.
 
 ## How it's built

@@ -3,14 +3,43 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{{name}} · Car Repair Workshop, Jafrabad Road, Rajula</title>
-  <meta name="description" content="Serving Rajula for {{legacy.years}}+ years. {{name}} is a car repair workshop at {{address.street}}, {{address.city}}, Gujarat: computerised 3D wheel alignment, wheel balancing, tyre changing and everyday repairs. Call {{phone.display}}." />
+  <title>Bajrang Motors Rajula | Car Repair, 3D Wheel Alignment &amp; Tyre Shop | બજરંગ મોટર્સ</title>
+  <meta name="description" content="Bajrang Motors, Rajula: car repair, 3D wheel alignment, wheel balancing &amp; tyres on Jafrabad Road for {{legacy.years}}+ years. Call {{phone.display}}." />
+  <link rel="canonical" href="{{siteUrl}}/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="theme-color" content="#0b0d10" />
-  <meta property="og:title" content="{{name}}, From broken to back on the road" />
-  <meta property="og:description" content="Car repair workshop at {{address.street}}, {{address.city}}, Gujarat." />
-  <meta property="og:image" content="/media/garage-front.webp" />
+
+  <!-- Local SEO -->
+  <meta name="geo.region" content="IN-GJ" />
+  <meta name="geo.placename" content="Rajula" />
+  <meta name="geo.position" content="{{geo.lat}};{{geo.lng}}" />
+  <meta name="ICBM" content="{{geo.lat}}, {{geo.lng}}" />
+
+  <!-- Open Graph / social cards -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="{{name}}" />
+  <meta property="og:url" content="{{siteUrl}}/" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:locale:alternate" content="gu_IN" />
+  <meta property="og:title" content="Bajrang Motors Rajula · Car Repair, 3D Wheel Alignment &amp; Tyres" />
+  <meta property="og:description" content="From broken to back on the road. Car repair workshop on Jafrabad Road, Rajula, Gujarat, trusted for {{legacy.years}}+ years. Call {{phone.display}}." />
+  <meta property="og:image" content="{{siteUrl}}/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The blue workshop shed of Bajrang Motors on Jafrabad Road, Rajula, with its Gujarati name board" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Bajrang Motors Rajula · Car Repair, 3D Wheel Alignment &amp; Tyres" />
+  <meta name="twitter:description" content="Car repair, computerised 3D wheel alignment, balancing and tyres on Jafrabad Road, Rajula. {{legacy.years}}+ years. Call {{phone.display}}." />
+  <meta name="twitter:image" content="{{siteUrl}}/og-image.jpg" />
+
+  <!-- Icons -->
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="preload" as="image" href="/media/garage-front-sm.webp" imagesrcset="/media/garage-front-sm.webp 720w, /media/garage-front.webp 1600w" imagesizes="100vw" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <link rel="preload" as="image" href="/media/garage-front-sm.webp" imagesrcset="/media/garage-front-sm.webp 720w, /media/garage-front.webp 1600w" imagesizes="100vw" fetchpriority="high" />
   <script>
     // Motion classes are set before first paint so animated elements never flash.
     document.documentElement.classList.add('js');
@@ -18,22 +47,7 @@
     // Safety net: if the app script never starts, drop motion so nothing stays hidden.
     setTimeout(function () { if (!document.documentElement.classList.contains('app-ready')) document.documentElement.classList.remove('motion'); }, 5000);
   </script>
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "AutoRepair",
-      "name": "{{name}}",
-      "telephone": "{{phone.tel}}",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "{{address.street}}, {{address.landmark}}",
-        "addressLocality": "{{address.city}}",
-        "postalCode": "{{address.pin}}",
-        "addressRegion": "{{address.state}}",
-        "addressCountry": "IN"
-      }
-    }
-  </script>
+  <!-- @structured-data -->
   <script type="module" src="/src/main.js"></script>
 </head>
 <body>
@@ -97,10 +111,10 @@
     <section class="hero" id="top" aria-labelledby="hero-title" data-hero>
       <div class="hero__stage" aria-hidden="true">
         <div class="hero__photo" data-hero-photo>
-          <img src="/media/garage-front-sm.webp" srcset="/media/garage-front-sm.webp 720w, /media/garage-front.webp 1600w" sizes="100vw" alt="" fetchpriority="high" width="1600" height="1626" />
+          <img src="/media/garage-front-sm.webp" srcset="/media/garage-front-sm.webp 720w, /media/garage-front.webp 1600w" sizes="100vw" alt="Front of Bajrang Motors, the blue car repair workshop on Jafrabad Road, Rajula, with its Gujarati name board" fetchpriority="high" decoding="async" width="1600" height="1626" />
         </div>
         <div class="hero__closeup" data-hero-closeup>
-          <img src="/media/alignment-rig.webp" alt="" loading="lazy" decoding="async" />
+          <img src="/media/alignment-rig.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1600" height="1200" />
         </div>
         <div class="hero__grade"></div>
         <div class="hero__lamp" data-hero-lamp><i class="hero__tube"></i><i class="hero__cone"></i></div>
@@ -110,8 +124,8 @@
       </div>
 
       <div class="hero__content" data-hero-content>
-        <p class="eyebrow hero__eyebrow" data-hero-fade data-i18n="hero.eyebrow"><span class="dot"></span>Car repair workshop · Jafrabad Road, Rajula</p>
         <h1 class="hero__title" id="hero-title">
+          <span class="eyebrow hero__eyebrow" data-hero-fade data-i18n="hero.eyebrow"><span class="dot" aria-hidden="true"></span>Car repair &amp; 3D wheel alignment in Rajula</span>
           <span class="line"><span data-i18n="hero.l1">From broken</span></span>
           <span class="line"><span data-i18n="hero.l2">to back on</span></span>
           <span class="line"><span class="accent" data-i18n="hero.l3">the road.</span></span>
@@ -159,8 +173,7 @@
     <section class="garage" id="garage" aria-labelledby="garage-title">
       <div class="garage__watermark" aria-hidden="true" lang="gu" data-parallax="-12">{{nameGujarati}}</div>
       <header class="section-head">
-        <p class="kicker" data-reveal data-i18n="garage.kicker">01 / The garage</p>
-        <h2 id="garage-title" class="display" data-split data-i18n="garage.title">Not a showroom.<br/><em>A working garage.</em></h2>
+        <h2 id="garage-title" class="heading"><span class="kicker" data-reveal data-i18n="garage.kicker">01 / Bajrang Motors · Car garage in Rajula</span> <span class="display" data-split data-i18n="garage.title">Not a showroom.<br/><em>A working garage.</em></span></h2>
       </header>
       <div class="garage__grid">
         <div class="garage__copy" data-reveal>
@@ -172,11 +185,11 @@
           </div>
         </div>
         <figure class="photo garage__forecourt" data-reveal-photo>
-          <div class="photo__frame" data-parallax-img><img src="/media/garage-forecourt-sm.webp" srcset="/media/garage-forecourt-sm.webp 900w, /media/garage-forecourt.webp 1920w" sizes="(max-width: 760px) 100vw, 50vw" alt="Cars parked on the forecourt of Bajrang Motors in front of its two repair bays, with the shop sign above." loading="lazy" decoding="async" width="1920" height="1568" /></div>
+          <div class="photo__frame" data-parallax-img><img src="/media/garage-forecourt-sm.webp" srcset="/media/garage-forecourt-sm.webp 900w, /media/garage-forecourt.webp 1920w" sizes="(max-width: 760px) 100vw, 50vw" alt="Cars parked on the forecourt of Bajrang Motors, Rajula, in front of its two repair bays, with the shop sign above." loading="lazy" decoding="async" width="1920" height="1568" /></div>
           <figcaption data-i18n="garage.forecourt"><span>Real photo</span>The forecourt. Cars waiting outside the bays.</figcaption>
         </figure>
         <figure class="photo garage__sign" data-reveal-photo>
-          <div class="photo__frame" data-parallax-img><img src="/media/roadside-sign.webp" alt="Blue and white roadside signboard for Bajrang Motors in Gujarati: the name in large red and blue letters, two phone numbers at the top, an arrow pointing to the garage and its three services." loading="lazy" decoding="async" width="1100" height="883" /></div>
+          <div class="photo__frame" data-parallax-img><img src="/media/roadside-sign.webp" alt="Blue and white roadside signboard for Bajrang Motors on Jafrabad Road, Rajula, in Gujarati: the name in large red and blue letters, two phone numbers at the top, an arrow pointing to the garage and its three services." loading="lazy" decoding="async" width="1100" height="883" /></div>
           <figcaption data-i18n="garage.sign"><span>Real photo</span>The board by the road. Here's what it says:</figcaption>
         </figure>
         <ol class="sign-read" aria-label="Translation of the roadside sign">
@@ -193,8 +206,7 @@
     <section class="care" id="care" aria-labelledby="care-title">
       <header class="section-head section-head--split">
         <div>
-          <p class="kicker" data-reveal data-i18n="care.kicker">02 / Car care · <span lang="gu">ગાડીની સંભાળ</span></p>
-          <h2 id="care-title" class="care__title" lang="gu" data-split>ગાડી સીધી ચાલે,<br/><em>ટાયર લાંબું ચાલે.</em></h2>
+          <h2 id="care-title" class="heading"><span class="kicker" data-reveal data-i18n="care.kicker">02 / Wheel alignment &amp; tyre care · <span lang="gu">ગાડીની સંભાળ</span></span> <span class="care__title" lang="gu" data-split>ગાડી સીધી ચાલે,<br/><em>ટાયર લાંબું ચાલે.</em></span></h2>
         </div>
         <div class="section-head__aside" data-reveal>
           <p class="care__intro" lang="gu">રોજના ખાડા, બમ્પ અને ખરાબ રસ્તા ગાડીના વ્હીલ, ટાયર અને સસ્પેન્શન પર સીધી અસર કરે છે. શરૂઆતમાં ફરક દેખાતો નથી, પણ ધીમે ધીમે ટાયર ઘસાય, ગાડી ખેંચાય અને ખર્ચ વધે. અહીં સમજો શું કરાવવું અને ક્યારે.</p>
@@ -259,14 +271,13 @@
     <section class="journey" id="journey" aria-labelledby="journey-title" data-journey>
       <div class="journey__pin">
         <div class="journey__backdrops" aria-hidden="true">
-          <img data-backdrop="0" src="/media/engine-bay-sm.webp" alt="" loading="lazy" decoding="async" />
-          <img data-backdrop="1" src="/media/alignment-rig-sm.webp" alt="" loading="lazy" decoding="async" />
-          <img data-backdrop="2" src="/media/tyre-bay-sm.webp" alt="" loading="lazy" decoding="async" />
+          <img data-backdrop="0" src="/media/engine-bay-sm.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="720" height="540" />
+          <img data-backdrop="1" src="/media/alignment-rig-sm.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="720" height="540" />
+          <img data-backdrop="2" src="/media/tyre-bay-sm.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="720" height="765" />
         </div>
         
         <header class="journey__head">
-          <p class="kicker" data-i18n="journey.kicker">03 / The journey</p>
-          <h2 id="journey-title" class="journey__title" data-i18n="journey.title">Every car<br/>has a story.</h2>
+          <h2 id="journey-title" class="heading"><span class="kicker" data-i18n="journey.kicker">03 / How we repair cars in Rajula</span> <span class="journey__title" data-i18n="journey.title">Every car<br/>has a story.</span></h2>
         </header>
 
         <ol class="journey__stages">
@@ -338,8 +349,7 @@
     <section class="services" id="services" aria-labelledby="services-title">
       <header class="section-head section-head--split">
         <div>
-          <p class="kicker" data-reveal data-i18n="services.kicker">04 / Service explorer</p>
-          <h2 id="services-title" class="display" data-split data-i18n="services.title">Point at the car.<br/><em>Find the fix.</em></h2>
+          <h2 id="services-title" class="heading"><span class="kicker" data-reveal data-i18n="services.kicker">04 / Car services in Rajula</span> <span class="display" data-split data-i18n="services.title">Point at the car.<br/><em>Find the fix.</em></span></h2>
         </div>
         <p class="section-head__aside" data-reveal data-i18n="services.aside"><span class="only-hover">Move over the car or pick from the list.</span><span class="only-touch">Tap a point on the car or pick from the list.</span> Services marked <b class="tag">On the board</b> are painted on our roadside sign.</p>
       </header>
@@ -351,14 +361,17 @@
         <div class="explorer__list" role="tablist" aria-label="Services" data-service-tabs></div>
         <div class="explorer__panel" role="tabpanel" data-service-panel tabindex="0"></div>
       </div>
+      <div class="care-grid svc-grid">
+        <!-- @core-services -->
+      </div>
+      <p class="care-tip svc-brands" data-reveal><b data-i18n="services.brandsLabel">Cars we work on</b><span data-i18n="services.brands">{{carBrands}}: hatchbacks, sedans and SUVs, petrol and diesel.</span></p>
       <p class="services__note" data-reveal data-i18n="services.note">Not sure which one you need? <a href="tel:{{phone.tel}}">Call {{phone.display}}</a> and describe what the car is doing.</p>
     </section>
 
     <!-- ═════════════ 04 · WORKSHOP & CRAFT ═════════════ -->
     <section class="workshop" id="workshop" aria-labelledby="workshop-title">
       <header class="section-head">
-        <p class="kicker" data-reveal data-i18n="workshop.kicker">05 / The workshop</p>
-        <h2 id="workshop-title" class="display" data-split data-i18n="workshop.title">The machines.<br/><em>The hands.</em></h2>
+        <h2 id="workshop-title" class="heading"><span class="kicker" data-reveal data-i18n="workshop.kicker">05 / Our workshop on Jafrabad Road</span> <span class="display" data-split data-i18n="workshop.title">The machines.<br/><em>The hands.</em></span></h2>
       </header>
       <p class="workshop__intro" data-reveal data-i18n="workshop.intro">No stock photos of shiny service centres. These are the bays and the equipment at {{name}}. <span class="only-hover">Hover a photo to look closer.</span></p>
 
@@ -366,25 +379,25 @@
       <div class="floor">
         <div class="floor__row">
           <figure class="photo floor__item" style="--ar: 1600 / 1200; --grow: 1.333" data-reveal-photo>
-            <div class="photo__frame" data-loupe><img src="/media/alignment-rig.webp" alt="Naman 3D wheel alignment rig on a blue wall: a camera beam with a sensor at each end, four dotted wheel targets and a monitor on a red stand, with boxed parts stacked alongside." loading="lazy" decoding="async" width="1600" height="1200" /></div>
+            <div class="photo__frame" data-loupe><img src="/media/alignment-rig.webp" alt="3D wheel alignment machine at Bajrang Motors, Rajula: a Naman rig on a blue wall with a camera beam with a sensor at each end, four dotted wheel targets and a monitor on a red stand, with boxed parts stacked alongside." loading="lazy" decoding="async" width="1600" height="1200" /></div>
             <figcaption data-reveal data-i18n="workshop.c1"><span>3D alignment</span>Camera beam, four wheel targets and the screen that reads them.</figcaption>
           </figure>
           <figure class="photo floor__item" style="--ar: 1200 / 1276; --grow: 0.94" data-reveal-photo>
-            <div class="photo__frame" data-loupe><img src="/media/tyre-bay.webp" alt="Red Naman wheel balancer with a wheel mounted on its shaft, in front of a blue wall with parts bins and alignment targets." loading="lazy" decoding="async" width="1200" height="1276" /></div>
+            <div class="photo__frame" data-loupe><img src="/media/tyre-bay.webp" alt="Computerised wheel balancing machine at Bajrang Motors, Rajula: a red Naman balancer with a wheel mounted on its shaft, in front of a blue wall with parts bins and alignment targets." loading="lazy" decoding="async" width="1200" height="1276" /></div>
             <figcaption data-reveal data-i18n="workshop.c2"><span>Wheel balancing</span>Computerised balancer. It shows where the weights go.</figcaption>
           </figure>
         </div>
         <div class="floor__row">
           <figure class="photo floor__item" style="--ar: 3 / 4; --grow: 0.75" data-reveal-photo>
-            <div class="photo__frame" data-loupe><img src="/media/inspection-pit.webp" alt="The inspection pit between two tiled ramps, a board of spanners on its wall and a turntable plate beside it, with a car waiting at the entrance." loading="lazy" decoding="async" width="1000" height="1333" /></div>
+            <div class="photo__frame" data-loupe><img src="/media/inspection-pit.webp" alt="The inspection pit at Bajrang Motors, Rajula, between two tiled ramps, a board of spanners on its wall and a turntable plate beside it, with a car waiting at the entrance." loading="lazy" decoding="async" width="1000" height="1333" /></div>
             <figcaption data-reveal data-i18n="workshop.c3"><span>Inspection pit</span>Work happens underneath the car.</figcaption>
           </figure>
           <figure class="photo floor__item" style="--ar: 1400 / 1050; --grow: 1.333" data-reveal-photo>
-            <div class="photo__frame" data-loupe><img src="/media/engine-bay.webp" alt="A mechanic leaning into the engine bay of a white sedan with its bonnet up, inside the workshop's blue-walled shed." loading="lazy" decoding="async" width="1400" height="1050" /></div>
+            <div class="photo__frame" data-loupe><img src="/media/engine-bay.webp" alt="A mechanic repairing the engine of a white sedan inside the blue-walled shed of Bajrang Motors, Rajula." loading="lazy" decoding="async" width="1400" height="1050" /></div>
             <figcaption data-reveal data-i18n="workshop.c4"><span>Engine work</span>Bonnet up, hands in. A customer's sedan in for engine work.</figcaption>
           </figure>
           <figure class="photo floor__item" style="--ar: 3 / 4; --grow: 0.75" data-reveal-photo>
-            <div class="photo__frame" data-loupe><img src="/media/repair-bay.webp" alt="A white sedan with its bonnet open inside the repair shed, another car parked behind it at the open side of the shed." loading="lazy" decoding="async" width="1000" height="1333" /></div>
+            <div class="photo__frame" data-loupe><img src="/media/repair-bay.webp" alt="A white sedan with its bonnet open inside the repair shed at Bajrang Motors, Rajula, another car parked behind it at the open side of the shed." loading="lazy" decoding="async" width="1000" height="1333" /></div>
             <figcaption data-reveal data-i18n="workshop.c5"><span>Repair bay</span>One car on the job, the next one waiting.</figcaption>
           </figure>
         </div>
@@ -394,7 +407,7 @@
       <div class="machine-line" data-machine-line>
         <figure class="photo machine-line__photo" data-reveal-photo>
           <div class="photo__frame">
-            <img src="/media/machine-line-sm.webp" srcset="/media/machine-line-sm.webp 900w, /media/machine-line.webp 1800w" sizes="(max-width: 760px) 100vw, 60vw" alt="The machine line along the workshop's blue wall: an orange tyre changer, a red tyre changer behind it, alignment wheel targets on the wall and a red air compressor at the far end, with tyres stacked in front." loading="lazy" decoding="async" width="1800" height="1421" />
+            <img src="/media/machine-line-sm.webp" srcset="/media/machine-line-sm.webp 900w, /media/machine-line.webp 1800w" sizes="(max-width: 760px) 100vw, 60vw" alt="The tyre and alignment machine line along the blue wall of Bajrang Motors, Rajula: an orange tyre changer, a red tyre changer behind it, alignment wheel targets on the wall and a red air compressor at the far end, with tyres stacked in front." loading="lazy" decoding="async" width="1800" height="1421" />
             <button class="pin" type="button" style="--x: 49%; --y: 22%" data-pin="1" aria-label="1: Tyre changer">1</button>
             <button class="pin" type="button" style="--x: 79%; --y: 36%" data-pin="2" aria-label="2: Second tyre changer">2</button>
             <button class="pin" type="button" style="--x: 66%; --y: 35%" data-pin="3" aria-label="3: Alignment wheel targets">3</button>
@@ -403,8 +416,7 @@
           <figcaption data-i18n="line.caption"><span>Real photo</span>Along the blue wall, one machine after another.</figcaption>
         </figure>
         <div class="machine-line__text">
-          <p class="kicker" data-reveal data-i18n="line.kicker">The machine line</p>
-          <h3 class="machine-line__title" data-reveal data-i18n="line.title">Not one machine.<br/><em>A whole line of them.</em></h3>
+          <h3 class="heading"><span class="kicker" data-reveal data-i18n="line.kicker">3D wheel alignment &amp; tyre machines</span> <span class="machine-line__title" data-reveal data-i18n="line.title">Not one machine.<br/><em>A whole line of them.</em></span></h3>
           <ol class="machine-list">
             <li data-reveal data-pin-target="1" tabindex="0" data-i18n="line.m1"><b>Tyre changer</b><span>Takes the old tyre off the rim and fits the new one.</span></li>
             <li data-reveal data-pin-target="2" tabindex="0" data-i18n="line.m2"><b>Second tyre changer</b><span>Further down the line, a second machine for the same job.</span></li>
@@ -419,19 +431,18 @@
     <!-- ═════════════ 05 · TRUST: check us out, then visit ═════════════ -->
     <section class="trust" id="trust" aria-labelledby="trust-title">
       <header class="section-head">
-        <p class="kicker" data-reveal data-i18n="trust.kicker">06 / Before you come in</p>
-        <h2 id="trust-title" class="display" data-split data-i18n="trust.title">Check us out.<br/><em>Then come in.</em></h2>
+        <h2 id="trust-title" class="heading"><span class="kicker" data-reveal data-i18n="trust.kicker">06 / Bajrang Motors reviews &amp; ratings</span> <span class="display" data-split data-i18n="trust.title">Check us out.<br/><em>Then come in.</em></span></h2>
       </header>
       <div class="trust__grid">
         <div class="trust__links">
           <p class="trust__label" data-reveal data-i18n="trust.read">Read what customers say</p>
-          <a class="link-card" href="{{links.maps}}" target="_blank" rel="noopener" data-reveal data-cursor="Open">
+          <a class="link-card" href="{{links.maps}}" target="_blank" rel="noopener" aria-label="Google Maps: Bajrang Motors reviews and photos (opens in a new tab)" data-reveal data-cursor="Open">
             <span class="link-card__k">Google Maps</span><span class="link-card__t" data-i18n="trust.maps">Reviews &amp; photos</span><span class="link-card__arrow" aria-hidden="true">↗</span>
           </a>
-          <a class="link-card" href="{{links.justdial}}" target="_blank" rel="noopener" data-reveal data-cursor="Open">
+          <a class="link-card" href="{{links.justdial}}" target="_blank" rel="noopener" aria-label="Justdial: Bajrang Motors listing and ratings (opens in a new tab)" data-reveal data-cursor="Open">
             <span class="link-card__k">Justdial</span><span class="link-card__t" data-i18n="trust.justdial">Listing &amp; ratings</span><span class="link-card__arrow" aria-hidden="true">↗</span>
           </a>
-          <a class="link-card" href="{{links.facebook}}" target="_blank" rel="noopener" data-reveal data-cursor="Open">
+          <a class="link-card" href="{{links.facebook}}" target="_blank" rel="noopener" aria-label="Facebook: Bajrang Motors workshop page (opens in a new tab)" data-reveal data-cursor="Open">
             <span class="link-card__k">Facebook</span><span class="link-card__t" data-i18n="trust.facebook">Workshop page</span><span class="link-card__arrow" aria-hidden="true">↗</span>
           </a>
         </div>
@@ -448,11 +459,41 @@
       <div class="reviews" data-reviews hidden></div>
     </section>
 
-    <!-- ═════════════ 06 · VISIT ═════════════ -->
+    <!-- ═════════════ 07 · IN GUJARATI (local search: real text, not an image) ═════════════ -->
+    <section class="local" id="gujarati" aria-labelledby="local-title" lang="gu">
+      <header class="section-head">
+        <h2 id="local-title" class="heading"><span class="kicker" data-reveal lang="en">07 / <span lang="gu">ગુજરાતીમાં માહિતી</span> · In Gujarati</span> <span class="care__title" data-split>રાજુલા ગેરેજ:<br/><em>કાર રીપેર, અલાઈનમેન્ટ અને ટાયર</em></span></h2>
+      </header>
+      <div class="local__grid">
+        <div class="local__text" data-reveal>
+          <p><b>{{nameGujarati}}</b> {{legacy.years}} વર્ષથી વધુ સમયથી રાજુલામાં ગાડીઓનું કામ કરે છે. ભરોસાપાત્ર રાજુલા ગેરેજ શોધતા હો તો અમારું વર્કશોપ જાફરાબાદ રોડ પર, બસ સ્ટેન્ડથી હિંડોરણા ચોકડી વચ્ચે આવેલું છે.</p>
+          <p>અમારે ત્યાં કોમ્પ્યુટરાઈઝડ 3D વ્હીલ અલાઈનમેન્ટ, વ્હીલ બેલેન્સીંગ, ટાયર બદલવા અને પંક્ચર રીપેર, તેમજ એન્જિન, સસ્પેન્શન, બેટરી અને ઓઈલ સર્વિસ જેવું કારનું દરેક કામ એક જ જગ્યાએ થાય છે. વ્હીલ અલાઈનમેન્ટ રાજુલામાં કરાવવું હોય, નવા ટાયર નખાવવા હોય કે ગાડીમાં કોઈ નવો અવાજ આવતો હોય, સીધા અમારી પાસે આવો.</p>
+          <p>મારુતિ સુઝુકી, હ્યુન્ડાઈ, ટાટા, મહિન્દ્રા, ટોયોટા, હોન્ડા અને કિયા જેવી બધી ગાડીઓનું કાર રીપેર રાજુલામાં અમારા અનુભવી મિકેનિક કરે છે. ગાડી ખેંચાય, સ્ટીયરીંગ ધ્રુજે કે ટાયર એક બાજુથી ઘસાય, તો એલાઈમેન્ટ અને બેલેન્સીંગ ચેક કરાવવાનો સમય થઈ ગયો છે.</p>
+          <p>આવતા પહેલા ફોન કરશો તો તમારી ગાડી માટે જગ્યા તૈયાર રાખીશું. WhatsApp પર પણ મેસેજ કરી શકો છો.</p>
+        </div>
+        <dl class="local__facts" data-reveal>
+          <div><dt>સરનામું</dt><dd><address>{{nameGujarati}}, {{gu.street}}, {{gu.landmark}}, {{gu.city}} {{address.pin}}, {{gu.state}}</address></dd></div>
+          <div><dt>સમય</dt><dd>{{gu.days}}, {{gu.time}}<br/>{{gu.hoursNote}}</dd></div>
+          <div><dt>ફોન</dt><dd><a href="tel:{{phone.tel}}">{{phone.display}}</a><a href="tel:{{phoneAlt.tel}}">{{phoneAlt.display}}</a></dd></div>
+          <div><dt>સેવાઓ</dt><dd>3D વ્હીલ અલાઈનમેન્ટ, વ્હીલ બેલેન્સીંગ, ટાયર અને પંક્ચર, કાર રીપેર અને સર્વિસ</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ═════════════ 08 · FAQ (same text as the FAQPage JSON-LD: src/data/faq.js) ═════════════ -->
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <header class="section-head">
+        <h2 id="faq-title" class="heading"><span class="kicker" data-reveal data-i18n="faq.kicker">08 / Questions about Bajrang Motors, Rajula</span> <span class="display" data-split data-i18n="faq.title">Asked at<br/><em>the counter.</em></span></h2>
+      </header>
+      <div class="faq__list">
+        <!-- @faq -->
+      </div>
+    </section>
+
+    <!-- ═════════════ 09 · VISIT ═════════════ -->
     <section class="visit" id="visit" aria-labelledby="visit-title">
       <div class="visit__info">
-        <p class="kicker" data-reveal data-i18n="visit.kicker">07 / Visit</p>
-        <h2 id="visit-title" class="display" data-split data-i18n="visit.title">Find the<br/><em>blue shed.</em></h2>
+        <h2 id="visit-title" class="heading"><span class="kicker" data-reveal data-i18n="visit.kicker">09 / Visit Bajrang Motors, Rajula</span> <span class="display" data-split data-i18n="visit.title">Find the<br/><em>blue shed.</em></span></h2>
         <address class="visit__address" data-reveal data-i18n="visit.address">
           <strong>{{name}}</strong>
           {{address.street}}<br/>{{address.landmark}}<br/>{{address.city}}, {{address.state}} {{address.pin}}
@@ -465,7 +506,7 @@
         <div class="btn-row" data-reveal>
           <a class="btn btn--primary" href="{{links.directions}}" target="_blank" rel="noopener" data-magnetic data-cursor="Go" data-i18n="btn.directions">Get directions</a>
           <a class="btn btn--ghost" href="tel:{{phone.tel}}" data-magnetic data-cursor="Call" data-i18n="visit.call">Call the garage</a>
-          <a class="btn btn--ghost" href="{{whatsappUrl}}" target="_blank" rel="noopener" data-whatsapp hidden>WhatsApp</a>
+          <a class="btn btn--ghost" href="{{whatsappUrl}}" target="_blank" rel="noopener" data-whatsapp aria-label="WhatsApp Bajrang Motors on +91 98259 52459 (opens in a new tab)">WhatsApp</a>
         </div>
       </div>
       <div class="visit__map" data-reveal-photo>
@@ -478,8 +519,7 @@
     <section class="film" id="film" aria-labelledby="film-title" data-film>
       <header class="section-head section-head--split">
         <div>
-          <p class="kicker" data-reveal data-i18n="film.kicker">08 / The film</p>
-          <h2 id="film-title" class="display" data-split data-i18n="film.title">Broken in.<br/><em>Road-ready out.</em></h2>
+          <h2 id="film-title" class="heading"><span class="kicker" data-reveal data-i18n="film.kicker">10 / Car repair in Rajula, on film</span> <span class="display" data-split data-i18n="film.title">Broken in.<br/><em>Road-ready out.</em></span></h2>
         </div>
         <p class="section-head__aside" data-reveal data-i18n="film.aside">Twenty-four seconds at Bajrang Motors: a tired, dented car rolls up to our real blue shed, gets inspected, put right and sent back on the road.</p>
       </header>
@@ -514,12 +554,11 @@
       <canvas class="drive__canvas" data-drive-canvas aria-hidden="true"></canvas>
       <p class="drive__caption" aria-hidden="true" data-drive-caption><span data-drive-index>01</span><b data-drive-shot data-i18n-text="Front three-quarter">Front three-quarter</b></p>
       <div class="closing__content">
-        <p class="kicker" data-reveal data-i18n="closing.kicker">Your journey doesn't stop here</p>
-        <h2 id="closing-title" class="closing__title" data-split data-i18n="closing.title">Let's get you<br/>back on the road.</h2>
+        <h2 id="closing-title" class="heading"><span class="kicker" data-reveal data-i18n="closing.kicker">Car repair &amp; tyre shop in Rajula</span> <span class="closing__title" data-split data-i18n="closing.title">Let's get you<br/>back on the road.</span></h2>
         <div class="btn-row" data-reveal>
           <a class="btn btn--primary" href="tel:{{phone.tel}}" data-magnetic data-cursor="Call" data-i18n="btn.call">Call {{phone.display}}</a>
           <a class="btn btn--ghost" href="{{links.directions}}" target="_blank" rel="noopener" data-magnetic data-cursor="Go" data-i18n="btn.directions">Get directions</a>
-          <a class="btn btn--ghost" href="{{whatsappUrl}}" target="_blank" rel="noopener" data-whatsapp hidden>WhatsApp</a>
+          <a class="btn btn--ghost" href="{{whatsappUrl}}" target="_blank" rel="noopener" data-whatsapp aria-label="WhatsApp Bajrang Motors on +91 98259 52459 (opens in a new tab)">WhatsApp</a>
         </div>
       </div>
     </section>
@@ -597,7 +636,7 @@
     <div class="footer__cols">
       <div>
         <h3 data-i18n="footer.workshop">Workshop</h3>
-        <p data-i18n="footer.address">{{address.street}}<br/>{{address.landmark}}<br/>{{address.city}} {{address.pin}}, {{address.state}}</p>
+        <address data-i18n="footer.address">{{address.street}}<br/>{{address.landmark}}<br/>{{address.city}} {{address.pin}}, {{address.state}}</address>
       </div>
       <div>
         <h3 data-i18n="footer.contact">Contact</h3>
@@ -605,7 +644,7 @@
       </div>
       <div>
         <h3 data-i18n="footer.elsewhere">Elsewhere</h3>
-        <p data-i18n="footer.links"><a href="{{links.maps}}" target="_blank" rel="noopener">Google Maps</a><br/><a href="{{links.justdial}}" target="_blank" rel="noopener">Justdial</a><br/><a href="{{links.facebook}}" target="_blank" rel="noopener">Facebook</a><br/><a href="{{links.enquiryForm}}" target="_blank" rel="noopener">Online enquiry form</a></p>
+        <p data-i18n="footer.links"><a href="{{links.maps}}" target="_blank" rel="noopener" aria-label="Bajrang Motors on Google Maps (opens in a new tab)">Google Maps</a><br/><a href="{{links.justdial}}" target="_blank" rel="noopener" aria-label="Bajrang Motors on Justdial (opens in a new tab)">Justdial</a><br/><a href="{{links.facebook}}" target="_blank" rel="noopener" aria-label="Bajrang Motors on Facebook (opens in a new tab)">Facebook</a><br/><a href="{{links.enquiryForm}}" target="_blank" rel="noopener" aria-label="Bajrang Motors online enquiry form (opens in a new tab)">Online enquiry form</a></p>
       </div>
       <div>
         <h3 data-i18n="footer.hours">Hours</h3>
@@ -614,7 +653,7 @@
     </div>
     <div class="footer__base">
       <span data-i18n="footer.copy">© {{year}} {{name}}, {{address.city}}</span>
-      <span data-i18n="footer.credits"><a href="/credits.html">Credits</a> · Website by <a href="{{developer.url}}" target="_blank" rel="noopener">{{developer.name}}</a></span>
+      <span data-i18n="footer.credits"><a href="/credits.html">Credits</a> · Website by <a href="{{developer.url}}" target="_blank" rel="noopener" aria-label="{{developer.name}} on GitHub (opens in a new tab)">{{developer.name}}</a></span>
     </div>
   </footer>
 
@@ -622,7 +661,7 @@
   <div class="quickbar" data-quickbar>
     <a href="tel:{{phone.tel}}" data-i18n="quick.call">Call</a>
     <a href="{{links.directions}}" target="_blank" rel="noopener" data-i18n="quick.directions">Directions</a>
-    <a href="{{whatsappUrl}}" target="_blank" rel="noopener" data-whatsapp hidden>WhatsApp</a>
+    <a href="{{whatsappUrl}}" target="_blank" rel="noopener" data-whatsapp aria-label="WhatsApp Bajrang Motors on +91 98259 52459 (opens in a new tab)">WhatsApp</a>
   </div>
 
   <div class="cursor" aria-hidden="true" data-cursor-el><span></span></div>

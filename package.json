@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "images": "node scripts/optimize-images.mjs",
     "car-model": "node scripts/optimize-car-model.mjs",
-    "film": "node scripts/render-film.mjs"
+    "film": "node scripts/render-film.mjs",
+    "icons": "node scripts/make-icons.mjs"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.0",

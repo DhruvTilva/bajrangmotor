@@ -804,7 +804,7 @@ html.motion .journey__sweep {
 .footer .footer__gu { position: absolute; right: 0; bottom: -2.6rem; margin: 0; color: var(--c-blue); font-size: clamp(1rem, 2.4vw, 2rem); font-weight: 600; }
 .footer__cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem; padding: 3rem 0; border-top: 1px solid var(--c-line); }
 .footer h3 { font-family: var(--f-label); font-weight: 700; font-size: 1rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--c-red); margin-bottom: 1.1rem; }
-.footer p { color: #e4e7eb; font-size: 1.08rem; line-height: 1.75; overflow-wrap: anywhere; }
+.footer :is(p, address) { color: #e4e7eb; font-size: 1.08rem; line-height: 1.75; overflow-wrap: anywhere; }
 .footer a { color: #fff; font-weight: 600; text-decoration: none; }
 .footer a:hover { color: var(--c-blue); }
 .footer small { display: inline-block; margin-top: 0.3rem; font-size: 0.95rem; font-weight: 600; color: var(--c-amber); }
@@ -876,3 +876,48 @@ html.motion .journey__sweep {
   .film__cta .btn-row, .film__cta .btn { width: 100%; }
 }
 @media (max-width: 520px) { .footer__cols { grid-template-columns: 1fr; gap: 2rem; } }
+
+/* ═════════════ CORE SERVICES (cards under the explorer) ═════════════ */
+.svc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(3.5rem, 7vw, 6rem); }
+.svc-card__title { font-family: var(--f-display); font-variation-settings: 'wdth' 72; text-transform: uppercase; font-size: clamp(1.35rem, 1.8vw, 1.7rem); line-height: 1.05; padding-right: 2.5rem; margin-bottom: 1rem; }
+.svc-card__body { margin: 0; }
+.svc-brands { margin-left: var(--gutter); margin-right: var(--gutter); }
+.svc-brands span { font-weight: 600; }
+@media (max-width: 1100px) {
+  .svc-grid { grid-template-columns: 1fr 1fr; }
+  .care-grid.svc-grid .care-card:last-child { grid-column: auto; }
+}
+@media (max-width: 760px) { .svc-grid { grid-template-columns: 1fr; } }
+html.is-gu .svc-card__title { line-height: 1.3; }
+
+/* ═════════════ GUJARATI (local search) ═════════════ */
+.local { padding: var(--section-pad) 0; border-top: 1px solid var(--c-line); }
+.local .care__title { font-size: clamp(2.2rem, 5vw, 4.6rem); }
+.local__grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); padding: 0 var(--gutter); }
+.local__text p { font-weight: 400; font-size: 1.12rem; line-height: 1.8; color: var(--c-muted); margin: 0 0 1.25rem; }
+.local__text p:first-child { color: var(--c-text); font-size: clamp(1.2rem, 1rem + 0.6vw, 1.45rem); line-height: 1.65; }
+.local__text b { color: var(--c-text); font-weight: 700; }
+.local__facts { margin: 0; }
+.local__facts > div { display: grid; grid-template-columns: 6rem 1fr; gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--c-line); }
+.local__facts > div:last-child { border-bottom: 1px solid var(--c-line); }
+.local__facts dt { color: var(--c-blue); font-weight: 700; }
+.local__facts dd { margin: 0; font-weight: 400; line-height: 1.7; overflow-wrap: anywhere; }
+.local__facts address { font-style: normal; }
+.local__facts a { display: block; color: var(--c-text); font-weight: 600; }
+@media (max-width: 900px) { .local__grid { grid-template-columns: 1fr; } }
+
+/* ═════════════ FAQ ═════════════ */
+.faq { padding: var(--section-pad) 0; border-top: 1px solid var(--c-line); }
+.faq__list { padding: 0 var(--gutter); max-width: 72rem; }
+.faq__item { border-top: 1px solid var(--c-line); }
+.faq__item:last-child { border-bottom: 1px solid var(--c-line); }
+.faq__item summary { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.5rem 0.25rem; cursor: pointer; list-style: none; transition: color 0.3s; }
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary:hover { color: var(--c-blue); }
+.faq__q { font-family: var(--f-display); font-variation-settings: 'wdth' 72; font-weight: 750; text-transform: uppercase; font-size: clamp(1.2rem, 2vw, 1.75rem); line-height: 1.1; }
+.faq__icon { position: relative; flex: none; width: 1.1rem; height: 1.1rem; }
+.faq__icon::before, .faq__icon::after { content: ''; position: absolute; left: 0; top: 50%; width: 100%; height: 2px; margin-top: -1px; background: var(--c-red); transition: transform 0.35s var(--ease-out); }
+.faq__icon::after { transform: rotate(90deg); }
+.faq__item[open] .faq__icon::after { transform: rotate(0deg); }
+.faq__a { max-width: 52rem; margin: 0; padding: 0 0.25rem 1.6rem; color: var(--c-muted); line-height: 1.7; }
+html.is-gu .faq__q { line-height: 1.35; }
