@@ -977,7 +977,7 @@ a.lang-toggle { text-decoration: none; }
 .make--word span { font: 800 1.15rem/1 var(--f-display); letter-spacing: 0.08em; }
 .make:hover { color: var(--c-text); }
 .makes__note { margin: 0; padding: 0.75rem var(--gutter) 0; color: var(--c-dim); font-size: 0.8rem; line-height: 1.5; }
-html.motion .makes__track { animation: makes-scroll 120s linear infinite; }
+html.motion .makes__track { animation: makes-scroll 105s linear infinite; }
 html.motion .makes__viewport:is(:hover, :focus-within) .makes__track { animation-play-state: paused; }
 @keyframes makes-scroll { to { transform: translateX(-100%); } }
 /* No motion: one row the visitor can swipe through, without the copy. */
