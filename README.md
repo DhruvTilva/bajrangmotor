@@ -35,7 +35,7 @@ WhatsApp buttons link to `wa.me/<whatsapp>` from `business.js` (empty it to hide
 - **Pages.** `scripts/site/pages.js` generates `/gu/` (the Gujarati home page), `/services/*`,
   `/car-care/*`, their Gujarati twins under `/gu/` and `404.html` on every build/dev start. The text is
   in `src/content/services.js`, `src/content/guides.js` and `src/content/gu.js` (Gujarati); the logo strip
-  is `src/data/car-makes.js`; "Car problem? Solved." articles are `src/content/problems.js`. Free tools (tyre age, tyre size, service reminder) are `src/content/tools.js` (page text) and `src/tools.js` (browser logic).
+  is `src/data/car-makes.js`; "Car problem? Solved." articles are `src/content/problems.js`. Free tools (tyre age, tyre size, service reminder) are `src/content/tools.js` (page text) and `src/tools.js` (browser logic). Care tips by car brand are `src/content/brands.js` (add the owner’s own notes in each `workshop` field).
   The generated folders are git-ignored; edit the content files, not the output.
 - **Structured data** (AutoRepair, Service, WebSite, WebPage, BreadcrumbList, FAQPage, Article,
   VideoObject) comes from `scripts/site/schema.js`. Every page points to one business `@id`.

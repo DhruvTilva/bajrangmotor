@@ -21,6 +21,7 @@ import { servicesGu, guidesGu, hubGu, chromeGu } from '../../src/content/gu.js';
 import { carMakes } from '../../src/data/car-makes.js';
 import { problems, problemLabels } from '../../src/content/problems.js';
 import { tools, toolsHub, toolsPublished } from '../../src/content/tools.js';
+import { brands, brandLabels, brandsPublished } from '../../src/content/brands.js';
 import { page as guPage, ui as guUi, title as guTitle } from '../../src/i18n/gu.js';
 import * as S from './schema.js';
 
@@ -123,6 +124,9 @@ export const brandStrip = (lang = 'en', home = false) => {
           <ul class="makes__track">${items}</ul>
           <ul class="makes__track" aria-hidden="true">${items}</ul>
         </div>
+        <p class="makes__tips"><span${i18n('tips')}>${gu ? 'કંપની પ્રમાણે ટીપ્સ:' : 'Care tips by brand:'}</span> ${brands
+          .map((b) => `<a href="${prefix(lang)}/cars/${b.slug}/">${esc(b[lang].short)}</a>`)
+          .join('')}</p>
         <p class="makes__note"${i18n('note')}>${note}</p>
       </div>`;
 };
@@ -236,8 +240,8 @@ export const footerNav = (lang = 'en') => {
   const p = prefix(lang);
   const t =
     lang === 'gu'
-      ? ['3D વ્હીલ અલાઈનમેન્ટ', 'વ્હીલ બેલેન્સીંગ', 'ટાયર અને પંક્ચર', 'કાર રીપેર અને સર્વિસ', 'કાર સંભાળ માર્ગદર્શિકા', 'ઓઈલ ચેન્જ અને ફિલ્ટર', 'મફત કાર ટૂલ્સ']
-      : ['3D wheel alignment', 'Wheel balancing', 'Tyres &amp; punctures', 'Car repair &amp; service', 'Car-care guides', 'Oil &amp; filter change', 'Free car tools'];
+      ? ['3D વ્હીલ અલાઈનમેન્ટ', 'વ્હીલ બેલેન્સીંગ', 'ટાયર અને પંક્ચર', 'કાર રીપેર અને સર્વિસ', 'કાર સંભાળ માર્ગદર્શિકા', 'ઓઈલ ચેન્જ અને ફિલ્ટર', 'મફત કાર ટૂલ્સ', 'કંપની પ્રમાણે ટીપ્સ']
+      : ['3D wheel alignment', 'Wheel balancing', 'Tyres &amp; punctures', 'Car repair &amp; service', 'Car-care guides', 'Oil &amp; filter change', 'Free car tools', 'Tips by car brand'];
   const other = lang === 'gu' ? '<a href="/" hreflang="en" lang="en">English</a>' : '<a href="/gu/" hreflang="gu" lang="gu">ગુજરાતી</a>';
   return `<nav class="footer__nav" aria-label="${lang === 'gu' ? 'સેવાઓ અને માર્ગદર્શિકા' : 'Services and guides'}">
       <a href="${p}/services/wheel-alignment/">${t[0]}</a>
@@ -247,6 +251,7 @@ export const footerNav = (lang = 'en') => {
       <a href="${p}/services/oil-change/">${t[5]}</a>
       <a href="${p}/car-care/">${t[4]}</a>
       <a href="${p}/tools/">${t[6]}</a>
+      <a href="${p}/cars/">${t[7]}</a>
       ${other}
     </nav>`;
 };
@@ -693,6 +698,7 @@ function careHub(lang) {
         .join('\n      ')}
     </div>
     ${toolCards(lang)}
+    ${brandLinks(lang)}
     ${relatedCards(['wheel-alignment', 'wheel-balancing', 'tyres', 'car-repair', 'oil-change'], lang)}`;
   const alternates = pair(path);
   return { path, file: `${path.slice(1)}index.html`, html: layout({ path, lang, alternates, title, description, ogImage: '/og/car-repair.jpg', graph, body }), lastmod: newest(...guides.map((g) => g.updated), ...problems.map((x) => x.updated)), alternates, images: guides.map((g) => g.image.src) };
@@ -798,6 +804,106 @@ function toolsHubPage(lang) {
   return { path, file: `${path.slice(1)}index.html`, html: layout({ path, lang, alternates, title: h.title, description: h.description, ogImage: '/og/tool-tyre-age-checker.jpg', graph, body }), lastmod: toolsPublished, alternates };
 }
 
+
+// ── Care tips by car brand ──────────────────────────────────────────────────
+const brandLinks = (lang, skip) => {
+  const b = brandLabels[lang];
+  return `<section class="related" aria-labelledby="brands-title">
+        <h2 class="related__title" id="brands-title">${skip ? b.other : b.short}</h2>
+        <div class="related__grid">${brands
+          .filter((x) => x.slug !== skip)
+          .map((x) => `<a class="link-card related__card" href="${prefix(lang)}/cars/${x.slug}/"><span class="link-card__k">${b.kicker}</span><span class="link-card__t">${esc(x[lang].short)}</span><span class="link-card__arrow" aria-hidden="true">→</span></a>`)
+          .join('')}</div>
+      </section>`;
+};
+const makeIcon = (name) => carMakes.find((m) => m.name === name || (name === 'Maruti Suzuki' && m.name.startsWith('Maruti')))?.path;
+
+function brandPage(x, lang) {
+  const gu = lang === 'gu';
+  const d = x[lang];
+  const b = brandLabels[lang];
+  const t = L(lang);
+  const path = `${prefix(lang)}/cars/${x.slug}/`;
+  const trail = [[t.home, `${prefix(lang)}/`], [b.short, `${prefix(lang)}/cars/`], [d.short, path]];
+  const art = { slug: x.slug, h1: d.h1, description: d.description, published: brandsPublished, updated: brandsPublished, og: '/og/car-repair.jpg', image: { src: '/media/inspection-pit.webp' } };
+  const graph = [
+    S.webPage({ path, name: d.title, description: d.description, lang: gu ? 'gu-IN' : 'en-IN', breadcrumb: true, image: '/media/inspection-pit.webp', extra: { about: { '@type': 'Brand', name: x.make } } }),
+    S.breadcrumbList(path, trail),
+    S.article(art, { path, lang: gu ? 'gu-IN' : 'en-IN', headline: d.h1, description: d.description }),
+    S.businessEntity(),
+    S.faqPage(path, d.faq),
+  ];
+  const icon = makeIcon(x.make);
+  const date = new Date(brandsPublished).toLocaleDateString(gu ? 'gu-IN' : 'en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+  const body = `    ${crumbs(trail)}
+    <header class="page-hero page-hero--hub">
+      <div class="page-hero__text">
+        <p class="kicker">${esc(b.kicker)} · ${esc(x.make)}</p>
+        <h1 class="page-hero__title">${icon ? `<svg class="brand-page__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${icon}"/></svg>` : ''}${esc(d.h1)}</h1>
+        <div class="answer"><p class="answer__label">${esc(b.inShort)}</p><p class="answer__text">${esc(d.answer)}</p></div>
+        <p class="page-hero__meta">${t.byline} <time datetime="${brandsPublished}">${date}</time></p>
+        <div class="btn-row">${shareButton(lang, d.h1, path)}</div>
+      </div>
+    </header>
+    <div class="page-body">
+      <article class="prose">
+        <p><b>${esc(b.models)}:</b> ${esc(x.models)}</p>
+        <h2>${esc(b.checks)}</h2>
+        <ul class="prose__list prose__list--ranked">${d.checks.map((c) => `<li><b>${esc(c.t)}.</b> ${esc(c.d)}</li>`).join('')}</ul>
+        ${x.workshop ? `<div class="answer"><p class="answer__label">${esc(b.workshop)}</p><p class="answer__text">${esc(x.workshop[lang])}</p></div>` : ''}
+        <h2>${esc(b.mileage)}</h2>
+        <ul class="prose__list">${d.mileage.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>
+        <h2>${esc(b.recallTitle)}</h2>
+        <p>${esc(b.recall)}</p>
+        <p class="prose__note">${esc(b.note)}</p>
+      </article>
+      ${visitCard(gu ? d.short : `my ${x.make}`, lang)}
+    </div>
+    ${pageFaq(d.faq, lang)}
+    ${relatedCards(x.related, lang)}
+    ${brandLinks(lang, x.slug)}`;
+  const alternates = pair(path);
+  return { path, file: `${path.slice(1)}index.html`, html: layout({ path, lang, alternates, title: d.title, description: d.description, ogImage: '/og/car-repair.jpg', ogType: 'article', graph, body }), lastmod: brandsPublished, alternates };
+}
+
+function brandsHubPage(lang) {
+  const gu = lang === 'gu';
+  const b = brandLabels[lang];
+  const t = L(lang);
+  const path = `${prefix(lang)}/cars/`;
+  const trail = [[t.home, `${prefix(lang)}/`], [b.short, path]];
+  const graph = [
+    S.webPage({ path, name: b.hubTitle, description: b.hubDescription, lang: gu ? 'gu-IN' : 'en-IN', type: 'CollectionPage', breadcrumb: true,
+      extra: { hasPart: brands.map((x) => ({ '@id': S.abs(`${path}${x.slug}/#article`) })) } }),
+    S.breadcrumbList(path, trail),
+    S.businessEntity(),
+  ];
+  const body = `    ${crumbs(trail)}
+    <header class="page-hero page-hero--hub">
+      <div class="page-hero__text">
+        <p class="kicker">${esc(b.hubKicker)}</p>
+        <h1 class="page-hero__title">${esc(b.hubH1)}</h1>
+        <p class="lead">${esc(b.hubLead)}</p>
+      </div>
+    </header>
+    <div class="guide-grid tool-grid">
+      ${brands
+        .map((x) => {
+          const icon = makeIcon(x.make);
+          return `<article class="care-card guide-card tool-card">
+        ${icon ? `<svg class="brand-card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${icon}"/></svg>` : ''}
+        <h2 class="svc-card__title"><a class="svc-card__link" href="${path}${x.slug}/">${esc(x[lang].short)}</a></h2>
+        <p class="care-card__body">${esc(x.models)}</p>
+      </article>`;
+        })
+        .join('\n      ')}
+    </div>
+    <p class="prose__note brands-note">${esc(b.note)}</p>
+    ${toolCards(lang)}`;
+  const alternates = pair(path);
+  return { path, file: `${path.slice(1)}index.html`, html: layout({ path, lang, alternates, title: b.hubTitle, description: b.hubDescription, ogImage: '/og/car-repair.jpg', graph, body }), lastmod: brandsPublished, alternates };
+}
+
 function notFound() {
   const body = `    <header class="page-hero page-hero--hub">
       <div class="page-hero__text">
@@ -813,7 +919,7 @@ function notFound() {
 }
 
 // ── Entry point ─────────────────────────────────────────────────────────────
-export const GENERATED_DIRS = ['gu', 'services', 'car-care', 'tools'];
+export const GENERATED_DIRS = ['gu', 'services', 'car-care', 'tools', 'cars'];
 
 export function generateSite(root) {
   const indexHtml = readFileSync(join(root, 'index.html'), 'utf8');
@@ -833,6 +939,8 @@ export function generateSite(root) {
       ...problems.map((x) => problemPage(x, lang)),
       toolsHubPage(lang),
       ...tools.map((x) => toolPage(x, lang)),
+      brandsHubPage(lang),
+      ...brands.map((x) => brandPage(x, lang)),
     ]),
     notFound(),
   ];

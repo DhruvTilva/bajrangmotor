@@ -36,6 +36,7 @@ export const page = {
   'menu.visit': '<small>05</small>મુલાકાત',
   'makes.label': 'અહીં બધી કંપનીની ગાડીઓનું કામ થાય છે',
   'makes.note': 'બ્રાન્ડના નામ અને લોગો તેમના માલિકોના છે. બજરંગ મોટર્સ સ્વતંત્ર વર્કશોપ છે, કોઈ કંપનીનું અધિકૃત સર્વિસ સેન્ટર નથી.',
+  'makes.tips': 'કંપની પ્રમાણે ટીપ્સ:',
   'menu.oil': '<small>06</small>ઓઈલ અને ફિલ્ટર',
   'menu.guides': '<small>07</small>ગાડીની સંભાળ',
   'menu.address': `${g.street}, ${g.city}`,

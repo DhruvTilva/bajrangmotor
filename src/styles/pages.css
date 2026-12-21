@@ -152,7 +152,7 @@
 /* Content pages carry one more nav link than the home page: tighter spacing,
    and the menu button takes over a little earlier. */
 .page .nav__links { gap: clamp(1rem, 1.7vw, 2.2rem); }
-@media (max-width: 1240px) {
+@media (max-width: 1440px) {
   .page .nav { grid-template-columns: 1fr auto auto; }
   .page .nav__links, .page .nav__call { display: none; }
   .page .nav__toggle { display: block; }
@@ -243,3 +243,9 @@ html.is-gu .tool__facts dt { letter-spacing: 0; text-transform: none; font-size:
 .tool__error { color: var(--c-amber) !important; }
 .tool-card { padding: clamp(1.2rem, 3vw, 1.75rem); }
 .tool-card__go { display: inline-block; margin-top: 0.75rem; font: 600 0.85rem/1.4 var(--f-label); letter-spacing: 0.1em; text-transform: uppercase; color: var(--c-blue); }
+
+/* ── Care tips by brand ─────────────────────────────────────────────────── */
+.brand-page__icon { display: block; width: clamp(2.6rem, 6vw, 3.6rem); height: auto; fill: var(--c-text); opacity: 0.9; margin-bottom: 1rem; }
+.brand-card__icon { width: 2.4rem; height: 2.4rem; fill: var(--c-muted); margin-bottom: 0.9rem; }
+.brands-note { margin: 0 var(--gutter) clamp(2.5rem, 6vw, 4rem); max-width: 60rem; }
+.page-hero__text .answer { margin-top: 1.25rem; }
