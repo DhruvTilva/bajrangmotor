@@ -985,3 +985,18 @@ html:not(.motion) .makes__viewport { overflow-x: auto; }
 html:not(.motion) .makes__track[aria-hidden] { display: none; }
 html.is-gu .makes__label { letter-spacing: 0; text-transform: none; font-size: 0.95rem; }
 .page-main .makes { margin-bottom: clamp(1rem, 3vw, 2rem); }
+
+/* Home FAQ: links into "Car problem? Solved." */
+.faq__more { margin-top: clamp(2.5rem, 5vw, 4rem); padding: 0 var(--gutter); max-width: 72rem; }
+.faq__more-title { margin: 0 0 1rem; font: 600 0.8rem/1.4 var(--f-label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-blue); }
+html.is-gu .faq__more-title { letter-spacing: 0; text-transform: none; font-size: 0.95rem; }
+.symptoms--home { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 0.6rem; }
+.symptoms--home .symptom {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  min-height: 3.6rem; padding: 0.9rem 1.15rem;
+  border: 1px solid var(--c-line); border-radius: var(--radius);
+  color: var(--c-text); text-decoration: none; font-weight: 700;
+  transition: border-color 0.25s, background-color 0.25s;
+}
+.symptoms--home .symptom i { font-style: normal; color: var(--c-red); }
+.symptoms--home .symptom:hover { border-color: var(--c-blue); background: rgba(42, 166, 230, 0.07); }

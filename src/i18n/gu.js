@@ -1,4 +1,5 @@
 import { business as b } from '../data/business.js';
+import { problemIndex, problemSection } from '../content/problem-index.js';
 import { faq } from '../data/faq.js';
 import { coreServices } from '../data/services.js';
 
@@ -190,6 +191,8 @@ export const page = {
   'faq.kicker': '08 / બજરંગ મોટર્સ, રાજુલા વિશે પ્રશ્નો',
   'faq.title': 'વારંવાર<br/><em>પૂછાતા પ્રશ્નો.</em>',
   ...Object.fromEntries(faq.flatMap((f, i) => [[`faq.q${i + 1}`, f.gu.q], [`faq.a${i + 1}`, f.gu.a]])),
+  'problems.title': problemSection.gu,
+  ...Object.fromEntries(problemIndex.map((x) => [`problems.${x.slug}`, x.gu])),
 };
 
 export const ui = {

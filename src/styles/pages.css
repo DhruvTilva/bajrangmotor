@@ -162,3 +162,54 @@
 html.is-gu .page-hero__title { font-size: clamp(2.3rem, 5vw, 4.6rem); line-height: 1.25; text-transform: none; }
 html.is-gu .page-hero--guide .page-hero__title { font-size: clamp(2.1rem, 4.2vw, 3.8rem); }
 html.is-gu :is(.prose h2, .related__title, .visit-card__title) { line-height: 1.3; }
+
+/* ─── Car problem? Solved. ─────────────────────────────────────────────────── */
+.answer { margin: 0 0 1.75rem; padding: 1.1rem 1.35rem; border-left: 3px solid var(--c-blue); background: rgba(42, 166, 230, 0.08); border-radius: 0 var(--radius) var(--radius) 0; }
+.answer__label { margin: 0 0 0.35rem; font: 600 0.78rem/1.4 var(--f-label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-blue); }
+.answer__text { margin: 0; font-size: clamp(1.08rem, 1.6vw, 1.3rem); line-height: 1.6; color: var(--c-text); }
+.prose__list--ranked { counter-reset: rank; }
+.prose__list--ranked li { counter-increment: rank; }
+.prose__list--ranked li::before { content: counter(rank); width: 1.35rem; height: 1.35rem; top: 0.2em; left: 0; display: grid; place-items: center; font: 700 0.75rem/1 var(--f-label); color: #000; background: var(--c-blue); }
+.stop-box { margin: 2.25rem 0 0; padding: 1.25rem 1.4rem; border: 1px solid rgba(255, 77, 46, 0.45); border-left: 3px solid var(--c-red); background: rgba(255, 77, 46, 0.07); border-radius: var(--radius); }
+.stop-box h2 { margin-top: 0 !important; font-size: clamp(1.15rem, 2vw, 1.45rem) !important; color: var(--c-text); }
+.stop-box ul { margin: 0; padding-left: 1.2rem; }
+.stop-box li { margin: 0.35rem 0; color: var(--c-muted); }
+.stop-box li::marker { color: var(--c-red); }
+.share-btn::before { content: ''; }
+.page-hero__text .btn-row { flex-wrap: wrap; }
+
+.finder { padding: 0 var(--gutter); margin-bottom: clamp(3rem, 7vw, 5.5rem); }
+.finder .related__title { padding: 0; }
+.finder__lead { max-width: 46rem; color: var(--c-muted); margin: 0 0 1.5rem; }
+.guide-grid__title { padding: 0 var(--gutter); }
+.symptoms { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 0.75rem; }
+.symptom {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  min-height: 4.2rem; padding: 1rem 1.25rem;
+  border: 1px solid var(--c-line); border-radius: var(--radius); background: rgba(236, 232, 225, 0.03);
+  color: var(--c-text); text-decoration: none;
+  font: 700 1.05rem/1.3 var(--f-body);
+  transition: border-color 0.25s, background-color 0.25s, transform 0.25s;
+}
+.symptom i { font-style: normal; color: var(--c-red); transition: transform 0.25s; }
+.symptom:hover, .symptom:focus-visible { border-color: var(--c-blue); background: rgba(42, 166, 230, 0.07); }
+.symptom:hover i { transform: translateX(4px); }
+.related .symptoms { padding: 0 var(--gutter); }
+.symptoms--compact .symptom { min-height: 3.4rem; font-size: 0.98rem; }
+
+.light-key { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 0.6rem; }
+.light-key__item { padding: 0.7rem 1rem; border-radius: var(--radius); background: rgba(236, 232, 225, 0.04); color: var(--c-muted); border-left: 4px solid; }
+.light-key__item b { color: var(--c-text); margin-right: 0.35rem; }
+.light-key__item--red { border-color: #ff4d2e; }
+.light-key__item--amber { border-color: #ffb54a; }
+.light-key__item--green { border-color: #3ddc84; }
+.lights { list-style: none; padding: 0; margin: 1.25rem 0 0; display: grid; gap: 0.9rem; }
+.light { display: grid; grid-template-columns: 4rem 1fr; gap: 1.1rem; align-items: start; padding: 1.1rem 1.2rem; border: 1px solid var(--c-line); border-radius: var(--radius); }
+.light__icon { width: 4rem; height: 4rem; padding: 0.55rem; border-radius: 0.6rem; background: #050608; }
+.light--red .light__icon { color: #ff4d2e; filter: drop-shadow(0 0 6px rgba(255, 77, 46, 0.55)); }
+.light--amber .light__icon { color: #ffb54a; filter: drop-shadow(0 0 6px rgba(255, 181, 74, 0.5)); }
+.light__name { margin: 0 0 0.35rem !important; font-size: 1.15rem !important; }
+.light p { margin: 0.2rem 0 !important; color: var(--c-muted); }
+.light p b { color: var(--c-text); }
+
+@media print { .share-btn, .finder, .symptoms { display: none !important; } }

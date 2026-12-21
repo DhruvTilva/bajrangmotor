@@ -19,6 +19,7 @@ import { servicePages } from '../../src/content/services.js';
 import { guides } from '../../src/content/guides.js';
 import { servicesGu, guidesGu, hubGu, chromeGu } from '../../src/content/gu.js';
 import { carMakes } from '../../src/data/car-makes.js';
+import { problems, problemLabels } from '../../src/content/problems.js';
 import { page as guPage, ui as guUi, title as guTitle } from '../../src/i18n/gu.js';
 import * as S from './schema.js';
 
@@ -154,7 +155,8 @@ export const injectHomeSections = (html, lang = 'en') =>
   html
     .replace('<!-- @faq -->', () => faqHtml())
     .replace('<!-- @core-services -->', () => coreServicesHtml(lang))
-    .replace('<!-- @brand-strip -->', () => brandStrip(lang, true));
+    .replace('<!-- @brand-strip -->', () => brandStrip(lang, true))
+    .replace('<!-- @problems -->', () => homeProblems(lang));
 
 // Home-page JSON-LD (English and Gujarati versions of the same page).
 export function homeStructuredData(lang, videoDate) {
@@ -408,6 +410,113 @@ ${body}
 `;
 }
 
+// ── Car problem? Solved. ────────────────────────────────────────────────────
+// Dashboard warning-light symbols, drawn for this site (simplified, not any maker's artwork).
+const lightIcons = {
+  oil: '<path d="M2.5 9.5h4l2-2h4.5l1 2 6-2.5-5.5 7.5H4.5z"/><path d="M8.8 7.5V5.5M7 5.5h3.6"/><path d="M21 14.5c0 1-.7 1.8-1.5 1.8S18 15.5 18 14.5c0-.9 1.5-2.6 1.5-2.6s1.5 1.7 1.5 2.6z"/>',
+  temp: '<path d="M12 3.5v10"/><circle cx="12" cy="16" r="2.6"/><path d="M12 6.5h3M12 9.5h3"/><path d="M3.5 20c1.4-1 2.8-1 4.2 0s2.8 1 4.3 0 2.8-1 4.3 0 2.8 1 4.2 0"/>',
+  battery: '<rect x="3" y="7.5" width="18" height="11.5" rx="1.2"/><path d="M6.5 7.5V5.5h3v2M14.5 7.5V5.5h3v2"/><path d="M6.5 13h3.5M8.25 11.25v3.5M14 13h3.5"/>',
+  brake: '<circle cx="12" cy="12" r="5.6"/><path d="M12 9v3.6"/><circle cx="12" cy="15" r=".5" fill="currentColor"/><path d="M5 6.5a8.5 8.5 0 000 11M19 6.5a8.5 8.5 0 010 11"/>',
+  engine: '<path d="M4.5 9.5h2l1.5-2h5l1 1.5h3v2.5h1.5v-1.5h2v6h-2V14.5h-1.5v2.5h-3l-1.5 1.5H8L6.5 17h-2z"/><path d="M2.5 11v4.5M2.5 13.25h2"/><path d="M9.5 7.5V5.5M7.5 5.5h4"/>',
+  abs: '<circle cx="12" cy="12" r="6.2"/><path d="M4.4 6.6a9 9 0 000 10.8M19.6 6.6a9 9 0 010 10.8"/><text x="12" y="14.3" text-anchor="middle" font-size="5.6" font-weight="700" fill="currentColor" stroke="none" font-family="Arial, sans-serif">ABS</text>',
+  tyre: '<path d="M6.5 18.5c-2-1.8-3-4-3-6.6C3.5 7.4 7.3 4.5 12 4.5s8.5 2.9 8.5 7.4c0 2.6-1 4.8-3 6.6"/><path d="M5 20h14M6.5 18.5l-.8 1.5M17.5 18.5l.8 1.5"/><path d="M12 8.5v4.5"/><circle cx="12" cy="15.6" r=".55" fill="currentColor"/>',
+  airbag: '<circle cx="8" cy="5" r="1.8"/><path d="M8 8v5.5h4.5l2 5"/><path d="M5.5 9.5 4 15.5h4"/><circle cx="16.5" cy="9" r="4"/>',
+};
+
+const prob = (x, lang) => ({ ...x, ...x[lang], image: x.image ? { ...x.image, alt: x[lang].alt } : null });
+const shareButton = (lang, title, path) => {
+  const t = problemLabels[lang];
+  return `<a class="btn btn--ghost btn--small share-btn" href="https://wa.me/?text=${encodeURIComponent(`${title} `)}{{siteUrl}}${path}" target="_blank" rel="noopener" data-share>${t.share}</a>`;
+};
+
+// Symptom finder: one big tap target per problem.
+export const problemFinder = (lang = 'en', { cls = '' } = {}) =>
+  `<ul class="symptoms ${cls}">${problems
+    .map((x) => `<li><a class="symptom" href="${prefix(lang)}/car-care/${x.slug}/"><span>${esc(x[lang].short)}</span><i aria-hidden="true">→</i></a></li>`)
+    .join('')}</ul>`;
+
+// Home-page block under the FAQ (switches language with the rest of the page).
+export const homeProblems = (lang = 'en') => {
+  const t = problemLabels[lang];
+  return `<div class="faq__more" data-reveal>
+        <p class="faq__more-title" data-i18n="problems.title">${esc(t.section)}</p>
+        <ul class="symptoms symptoms--home">${problems
+          .map((x) => `<li><a class="symptom" href="${prefix(lang)}/car-care/${x.slug}/"><span data-i18n="problems.${x.slug}">${esc(x[lang].short)}</span><i aria-hidden="true">→</i></a></li>`)
+          .join('')}</ul>
+      </div>`;
+};
+
+function lightsBlock(x, lang) {
+  const t = problemLabels[lang];
+  return `<p>${esc(x[lang].intro)}</p>
+        <ul class="light-key">${t.colours.map(([c, name, means]) => `<li class="light-key__item light-key__item--${c}"><b>${name}</b> ${esc(means)}</li>`).join('')}</ul>
+        <h2>${t.lights}</h2>
+        <ul class="lights">${x.lights
+          .map(
+            (l) => `<li class="light light--${l.color}">
+            <svg class="light__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${lightIcons[l.id]}</svg>
+            <div><h3 class="light__name">${esc(l[lang].name)}</h3><p><b>${t.means}:</b> ${esc(l[lang].means)}</p><p><b>${t.todo}:</b> ${esc(l[lang].do)}</p></div>
+          </li>`,
+          )
+          .join('')}</ul>`;
+}
+
+function problemPage(en, lang) {
+  const x = prob(en, lang);
+  const t = problemLabels[lang];
+  const c = L(lang);
+  const path = `${prefix(lang)}/car-care/${x.slug}/`;
+  const trail = [[c.home, `${prefix(lang)}/`], [c.carCare, `${prefix(lang)}/car-care/`], [x.short, path]];
+  const ogImage = x.image ? `/og/problem-${x.slug}.jpg` : '/og-image.jpg';
+  const graph = [
+    S.webPage({ path, name: x.title, description: x.description, lang: lang === 'gu' ? 'gu-IN' : 'en-IN', image: x.image?.src, breadcrumb: true }),
+    S.breadcrumbList(path, trail),
+    S.article({ ...en, og: ogImage, image: x.image || { src: ogImage } }, { path, lang: lang === 'gu' ? 'gu-IN' : 'en-IN', headline: x.h1, description: x.description }),
+    S.businessEntity(),
+    S.faqPage(path, x.faq),
+  ];
+  const list = (h, items, cls = 'prose__list') => (items?.length ? `<h2>${h}</h2><ul class="${cls}">${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>` : '');
+  const body = `    ${crumbs(trail)}
+    <header class="page-hero page-hero--guide page-hero--problem">
+      <div class="page-hero__text">
+        <p class="kicker">${t.kicker}</p>
+        <h1 class="page-hero__title">${esc(x.h1)}</h1>
+        <div class="answer"><p class="answer__label">${t.inShort}</p><p class="answer__text">${esc(x.answer)}</p></div>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="tel:{{phone.tel}}">${c.callNumber} {{phone.display}}</a>
+          ${shareButton(lang, x.h1, path)}
+        </div>
+      </div>
+      ${x.image ? `<figure class="photo page-hero__photo"><div class="photo__frame"><img src="${x.image.src}" alt="${esc(x.image.alt)}" width="${x.image.w}" height="${x.image.h}" fetchpriority="high" decoding="async" /></div><figcaption><span>${t.stock}</span>${lang === 'gu' ? 'સ્ટોક ફોટો, Wikimedia Commons. ક્રેડિટ: ' : 'Stock photo, Wikimedia Commons. Credits: '}<a href="/credits.html">${lang === 'gu' ? 'અહીં' : 'here'}</a></figcaption></figure>` : ''}
+    </header>
+    <div class="page-body">
+      <article class="prose">
+        ${x.lights ? lightsBlock(en, lang) : ''}
+        ${list(t.causes, x.causes, 'prose__list prose__list--ranked')}
+        ${list(t.check, x.check)}
+        ${x.stop?.length ? `<div class="stop-box"><h2>${t.stop}</h2><ul>${x.stop.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>` : ''}
+        ${list(t.fix, x.fix)}
+        <p class="prose__note">${esc(t.reviewed)}</p>
+      </article>
+      ${visitCard(x.short, lang)}
+    </div>
+    ${pageFaq(x.faq, lang)}
+    ${relatedCards(x.services, lang)}
+    <section class="related" aria-labelledby="more-problems-title">
+        <h2 class="related__title" id="more-problems-title">${t.section}</h2>
+        ${problemFinder(lang, { cls: 'symptoms--compact' }).replace(`<li><a class="symptom" href="${path}">`, `<li hidden><a class="symptom" href="${path}">`)}
+      </section>`;
+  const alternates = pair(path);
+  return {
+    path,
+    file: `${path.slice(1)}index.html`,
+    html: layout({ path, lang, alternates, title: x.title, description: x.description, ogImage, ogType: 'article', graph, body, preloadImage: x.image?.src }),
+    lastmod: x.updated,
+    alternates,
+    images: x.image ? [x.image.src] : [],
+  };
+}
+
 // ── Page builders ───────────────────────────────────────────────────────────
 const relatedCards = (slugs, lang) => {
   const t = L(lang);
@@ -504,7 +613,7 @@ function guidePage(en, lang) {
         <h1 class="page-hero__title">${esc(g.h1)}</h1>
         <p class="lead">${esc(g.lead)}</p>
         <p class="page-hero__meta">${t.byline} <time datetime="${g.updated}">${date}</time></p>
-        ${g.printable ? `<button class="btn btn--ghost btn--small" type="button" data-print>${t.print}</button>` : ''}
+        <div class="btn-row">${g.printable ? `<button class="btn btn--ghost btn--small" type="button" data-print>${t.print}</button>` : ''}${shareButton(lang, g.h1, path)}</div>
       </div>
       ${heroPhoto(g.image, null, lang)}
     </header>
@@ -531,16 +640,16 @@ function careHub(lang) {
   const gu = lang === 'gu';
   const t = L(lang);
   const path = `${prefix(lang)}/car-care/`;
-  const title = gu ? hubGu.title : 'Car-Care Guides from a Rajula Workshop | Bajrang Motors';
-  const description = gu ? hubGu.description : 'Practical car-care guides from Bajrang Motors, Rajula: alignment vs balancing, tyre care for Gujarat roads, and a printable long-drive checklist.';
+  const title = gu ? hubGu.title : 'Car Problems Solved & Car-Care Guides | Bajrang Motors, Rajula';
+  const description = gu ? hubGu.description : 'Car shaking, pulling, not starting, overheating or a warning light on? Short, straight answers and car-care guides from Bajrang Motors, Rajula.';
   const lead = gu
     ? hubGu.lead(business.legacy.years)
-    : `Plain advice from a workshop that has looked after cars in Rajula for more than ${business.legacy.years} years: what the symptoms mean, what you can check yourself, and when a car needs a mechanic.`;
+    : `Straight answers from a workshop that has looked after cars in Rajula for more than ${business.legacy.years} years: what the symptom means, what you can check yourself, and when a car needs a mechanic.`;
   const trail = [[t.home, `${prefix(lang)}/`], [t.carCare, path]];
   const items = guides.map((g) => gde(g, lang));
   const graph = [
     S.webPage({ path, name: title, description, lang: gu ? 'gu-IN' : 'en-IN', type: 'CollectionPage', breadcrumb: true, image: '/media/inspection-pit.webp',
-      extra: { hasPart: guides.map((g) => ({ '@id': S.abs(`${path}${g.slug}/#article`) })) } }),
+      extra: { hasPart: [...problems, ...guides].map((g) => ({ '@id': S.abs(`${path}${g.slug}/#article`) })) } }),
     S.breadcrumbList(path, trail),
     S.businessEntity(),
   ];
@@ -548,10 +657,16 @@ function careHub(lang) {
     <header class="page-hero page-hero--hub">
       <div class="page-hero__text">
         <p class="kicker">${gu ? hubGu.kicker : 'Car care · Bajrang Motors, Rajula'}</p>
-        <h1 class="page-hero__title">${gu ? hubGu.h1 : 'Car-care guides'}</h1>
+        <h1 class="page-hero__title">${gu ? hubGu.h1 : 'Car problems, solved simply'}</h1>
         <p class="lead">${esc(lead)}</p>
       </div>
     </header>
+    <section class="finder" aria-labelledby="finder-title">
+      <h2 class="related__title" id="finder-title">${problemLabels[lang].section}</h2>
+      <p class="finder__lead">${esc(problemLabels[lang].sectionLead)}</p>
+      ${problemFinder(lang)}
+    </section>
+    <h2 class="related__title guide-grid__title">${t.guides}</h2>
     <div class="guide-grid">
       ${items
         .map(
@@ -565,7 +680,7 @@ function careHub(lang) {
     </div>
     ${relatedCards(['wheel-alignment', 'wheel-balancing', 'tyres', 'car-repair', 'oil-change'], lang)}`;
   const alternates = pair(path);
-  return { path, file: `${path.slice(1)}index.html`, html: layout({ path, lang, alternates, title, description, ogImage: '/og/car-repair.jpg', graph, body }), lastmod: newest(...guides.map((g) => g.updated)), alternates, images: guides.map((g) => g.image.src) };
+  return { path, file: `${path.slice(1)}index.html`, html: layout({ path, lang, alternates, title, description, ogImage: '/og/car-repair.jpg', graph, body }), lastmod: newest(...guides.map((g) => g.updated), ...problems.map((x) => x.updated)), alternates, images: guides.map((g) => g.image.src) };
 }
 
 function notFound() {
@@ -600,6 +715,7 @@ export function generateSite(root) {
       ...servicePages.map((p) => servicePage(p, lang)),
       careHub(lang),
       ...guides.map((g) => guidePage(g, lang)),
+      ...problems.map((x) => problemPage(x, lang)),
     ]),
     notFound(),
   ];
