@@ -11,7 +11,7 @@ export const WEBSITE_ID = abs('/#website');
 const cidHex = business.links.mapEmbed.match(/!1s0x[0-9a-f]+%3A(0x[0-9a-f]+)/i)?.[1];
 export const mapsListing = cidHex ? `https://maps.google.com/?cid=${BigInt(cidHex)}` : business.links.maps;
 
-const servicePageUrl = { alignment: '/services/wheel-alignment/', balancing: '/services/wheel-balancing/', tyres: '/services/tyres/', repair: '/services/car-repair/' };
+const servicePageUrl = { alignment: '/services/wheel-alignment/', balancing: '/services/wheel-balancing/', tyres: '/services/tyres/', repair: '/services/car-repair/', oil: '/services/oil-change/' };
 
 export function businessEntity() {
   return {
@@ -71,7 +71,10 @@ export function businessEntity() {
       itemListElement: coreServices.map((s) => ({
         '@type': 'Offer',
         itemOffered: { '@id': abs(`${servicePageUrl[s.id]}#service`) },
-      })),
+      })).concat({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', '@id': abs(`${servicePageUrl.oil}#service`), name: 'Oil change and filter replacement', url: abs(servicePageUrl.oil) },
+      }),
     },
     sameAs: [business.links.facebook, business.links.justdial],
   };
@@ -154,20 +157,19 @@ export function videoEntity({ uploadDate }) {
   };
 }
 
-export function article(g) {
-  const path = `/car-care/${g.slug}/`;
+export function article(g, { path = `/car-care/${g.slug}/`, lang = 'en-IN', headline = g.h1, description = g.description } = {}) {
   return {
     '@type': 'Article',
     '@id': abs(`${path}#article`),
-    headline: g.h1,
-    description: g.description,
+    headline,
+    description,
     image: [abs(g.og), abs(g.image.src)],
     datePublished: g.published,
     dateModified: g.updated,
     author: { '@id': BUSINESS_ID },
     publisher: { '@id': BUSINESS_ID },
     mainEntityOfPage: { '@id': abs(`${path}#webpage`) },
-    inLanguage: 'en-IN',
+    inLanguage: lang,
   };
 }
 

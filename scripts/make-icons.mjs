@@ -50,6 +50,7 @@ const crops = {
   'wheel-balancing': ['public/media/tyre-bay.webp', 'centre'],
   tyres: ['public/media/machine-line.webp', 'centre'],
   'car-repair': ['public/media/engine-bay.webp', 'centre'],
+  'oil-change': ['public/media/repair-bay.webp', 'centre'],
 };
 for (const [name, [src, position]] of Object.entries(crops))
   await sharp(src).resize(1200, 630, { fit: 'cover', position }).jpeg({ quality: 80, mozjpeg: true }).toFile(`public/og/${name}.jpg`);

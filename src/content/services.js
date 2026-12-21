@@ -224,7 +224,66 @@ export const servicePages = [
       { q: 'Do you repair all car brands?', a: 'We work on all common hatchbacks, sedans and SUVs, including Maruti Suzuki, Hyundai, Tata, Mahindra, Toyota, Honda and Kia. We are an independent workshop, not an authorised dealer service centre.' },
       { q: 'Do I need an appointment?', a: 'You can drive in during working hours, Monday to Saturday from 8:00 am to 8:00 pm. Calling +91 98259 52459 first helps us keep a bay free for your car.' },
     ],
-    related: ['wheel-alignment', 'tyres'],
+    related: ['oil-change', 'wheel-alignment', 'tyres'],
+    guides: ['long-drive-checklist'],
+  },
+  {
+    slug: 'oil-change',
+    id: 'oil',
+    updated: '2026-12-21',
+    title: 'Oil Change & Filter Replacement in Rajula | Bajrang Motors',
+    description:
+      'Engine oil change with oil, air, cabin and diesel filter replacement and coolant top-up at Bajrang Motors, Jafrabad Road, Rajula. Call +91 98259 52459.',
+    kicker: 'Service · Oil & filters',
+    h1: 'Oil Change & Filter Replacement in Rajula',
+    lead:
+      'Fresh engine oil and clean filters are the cheapest way to keep an engine healthy. At Bajrang Motors on Jafrabad Road, Rajula, we change engine oil and replace the oil filter, air filter, cabin (AC) filter and diesel filter, and check the coolant and other fluids while the car is with us.',
+    image: { src: '/media/repair-bay.webp', w: 1000, h: 1333, alt: 'A white sedan with its bonnet open in the repair shed at Bajrang Motors, Rajula, ready for an oil and filter change', caption: 'A car in our repair shed, bonnet open. Real photo.' },
+    og: '/og/oil-change.jpg',
+    serviceType: 'Oil change and filter replacement',
+    body: [
+      {
+        h2: 'What we change and check',
+        list: [
+          'Engine oil, in the grade your car maker specifies.',
+          'Oil filter, replaced with every oil change.',
+          'Air filter: a clogged one costs power and fuel, especially on dusty roads.',
+          'Cabin (AC) filter: keeps dust and smells out of the car and helps the AC blow strongly.',
+          'Diesel filter on diesel cars, which protects the fuel pump and injectors from dirt and water.',
+          'Coolant level and condition, brake fluid, and a look for leaks underneath on our inspection pit.',
+        ],
+      },
+      {
+        h2: 'Why it matters',
+        p: [
+          'Engine oil lubricates and cools the moving parts inside the engine. Over time it thickens with dirt and loses its protection, and the filter that cleans it slowly clogs. Old oil means more wear, more heat and, in the end, expensive engine repairs.',
+          'Air and fuel filters matter just as much on Saurashtra roads, where dust gets everywhere. A blocked air filter makes the engine work harder and use more fuel; a dirty diesel filter can cause hard starting and loss of power.',
+        ],
+      },
+      {
+        h2: 'When to get it done',
+        list: [
+          'At the interval in your service book or owner’s manual, by kilometres or time, whichever comes first.',
+          'Sooner if the car mostly runs short trips, on dusty roads or in heavy traffic.',
+          'When the oil warning light comes on, or the oil looks black and thick on the dipstick.',
+          'Before a long drive, if the service is nearly due.',
+        ],
+      },
+      {
+        h2: 'How a service visit works',
+        steps: [
+          'Tell us the car model and bring the service book if you have one, so we use the right oil and parts.',
+          'The old oil is drained and the oil filter replaced.',
+          'New oil is filled to the correct level, and the air, cabin and diesel filters are checked and replaced if needed.',
+          'Fluids are topped up, the car is checked for leaks, and we note the kilometre reading for your next change.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'How often should engine oil be changed?', a: 'Follow the interval in your car’s service book, which depends on the engine and the oil grade. Change it sooner if the car mostly does short trips, runs on dusty roads or sits in traffic.' },
+      { q: 'Do you change the air filter and AC filter too?', a: 'Yes. We replace the oil filter with every oil change and check the air filter, cabin (AC) filter and, on diesel cars, the diesel filter, replacing them when they are due or dirty.' },
+    ],
+    related: ['car-repair', 'tyres'],
     guides: ['long-drive-checklist'],
   },
 ];

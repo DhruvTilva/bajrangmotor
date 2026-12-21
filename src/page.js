@@ -1,7 +1,10 @@
 // Entry for the content pages (services, car-care guides, 404): the site's look
 // and a light navigation script. No GSAP, Lenis or 3D here, so these pages stay fast.
 import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource/anek-gujarati/gujarati-400.css';
+import '@fontsource/anek-gujarati/gujarati-500.css';
 import '@fontsource/anek-gujarati/gujarati-700.css';
+import '@fontsource/anek-gujarati/gujarati-800.css';
 
 import './styles/base.css';
 import './styles/components.css';
@@ -33,4 +36,9 @@ document.addEventListener('keydown', (e) => {
 document.querySelectorAll('[data-print]').forEach((b) => b.addEventListener('click', () => window.print()));
 
 initTracking();
-initOpenStatus();
+const gu = {
+  'Open now': 'હમણાં ખુલ્લું છે',
+  'Closed now': 'હમણાં બંધ છે',
+  'Sunday: half day, call first': 'રવિવાર: અડધો દિવસ, પહેલા ફોન કરો',
+};
+initOpenStatus(document.documentElement.lang === 'gu' ? (s) => gu[s] || s : undefined);

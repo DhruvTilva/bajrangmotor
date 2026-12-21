@@ -89,6 +89,11 @@ export function setLang(next) {
   document.title = lang === 'gu' ? guTitle : enTitle;
   // Keep the address bar on the matching language URL, so a shared or reloaded link opens the same language.
   if (location.pathname === '/' || location.pathname === '/gu/') history.replaceState(history.state, '', `${lang === 'gu' ? '/gu/' : '/'}${location.search}${location.hash}`);
+  // Links to the service pages and guides follow the language (/services/… ↔ /gu/services/…).
+  document.querySelectorAll('a[href^="/services/"], a[href^="/car-care/"], a[href^="/gu/services/"], a[href^="/gu/car-care/"]').forEach((a) => {
+    const href = a.getAttribute('href').replace(/^\/gu(?=\/)/, '');
+    a.setAttribute('href', lang === 'gu' ? `/gu${href}` : href);
+  });
   document.querySelectorAll('[data-lang-toggle]').forEach((btn) => {
     btn.setAttribute('aria-pressed', String(lang === 'gu'));
     btn.setAttribute('aria-label', lang === 'gu' ? 'EN ગુજરાતી: switch to English' : 'EN ગુજરાતી: ગુજરાતીમાં જુઓ (switch to Gujarati)');

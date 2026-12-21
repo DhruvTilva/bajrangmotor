@@ -148,3 +148,17 @@
   .checklist input { accent-color: #000; }
   .prose__note { background: none; border-left-color: #000; }
 }
+
+/* Content pages carry one more nav link than the home page: tighter spacing,
+   and the menu button takes over a little earlier. */
+.page .nav__links { gap: clamp(1rem, 1.7vw, 2.2rem); }
+@media (max-width: 1240px) {
+  .page .nav { grid-template-columns: 1fr auto auto; }
+  .page .nav__links, .page .nav__call { display: none; }
+  .page .nav__toggle { display: block; }
+}
+
+/* Gujarati headings: taller lines so vowel signs above and below never touch. */
+html.is-gu .page-hero__title { font-size: clamp(2.3rem, 5vw, 4.6rem); line-height: 1.25; text-transform: none; }
+html.is-gu .page-hero--guide .page-hero__title { font-size: clamp(2.1rem, 4.2vw, 3.8rem); }
+html.is-gu :is(.prose h2, .related__title, .visit-card__title) { line-height: 1.3; }

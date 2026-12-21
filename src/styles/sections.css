@@ -954,3 +954,34 @@ html.is-gu .faq__q { line-height: 1.35; }
 
 .link-card--review .link-card__k { color: var(--c-amber); }
 a.lang-toggle { text-decoration: none; }
+
+/* ─── Car makes strip (home services section + service pages) ───────────── */
+.makes { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.makes__label { margin: 0 0 1rem; padding: 0 var(--gutter); font: 600 0.8rem/1.4 var(--f-label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-blue); }
+.makes__viewport {
+  display: flex;
+  overflow: hidden;
+  border-block: 1px solid var(--c-line);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+.makes__track { display: flex; flex: none; margin: 0; padding: 0; list-style: none; }
+.make {
+  display: flex; align-items: center; gap: 0.7rem;
+  padding: 1.15rem clamp(1.25rem, 2.4vw, 2rem);
+  color: var(--c-muted);
+  font: 700 0.9rem/1 var(--f-label); letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap;
+  transition: color 0.3s;
+}
+.make svg { flex: none; width: 1.9rem; height: 1.9rem; fill: currentColor; }
+.make--word span { font: 800 1.15rem/1 var(--f-display); letter-spacing: 0.08em; }
+.make:hover { color: var(--c-text); }
+.makes__note { margin: 0; padding: 0.75rem var(--gutter) 0; color: var(--c-dim); font-size: 0.8rem; line-height: 1.5; }
+html.motion .makes__track { animation: makes-scroll 70s linear infinite; }
+html.motion .makes__viewport:is(:hover, :focus-within) .makes__track { animation-play-state: paused; }
+@keyframes makes-scroll { to { transform: translateX(-100%); } }
+/* No motion: one row the visitor can swipe through, without the copy. */
+html:not(.motion) .makes__viewport { overflow-x: auto; }
+html:not(.motion) .makes__track[aria-hidden] { display: none; }
+html.is-gu .makes__label { letter-spacing: 0; text-transform: none; font-size: 0.95rem; }
+.page-main .makes { margin-bottom: clamp(1rem, 3vw, 2rem); }

@@ -33,8 +33,9 @@ WhatsApp buttons link to `wa.me/<whatsapp>` from `business.js` (empty it to hide
 - **`SITE_URL`** at the top of `src/data/business.js` is the one place for the domain. Canonical
   tags, Open Graph, hreflang, JSON-LD, `sitemap.xml` and `robots.txt` are all built from it.
 - **Pages.** `scripts/site/pages.js` generates `/gu/` (the Gujarati home page), `/services/*`,
-  `/car-care/*` and `404.html` on every build/dev start. The text is in `src/content/services.js`
-  and `src/content/guides.js`. The generated folders are git-ignored; edit the content files, not the output.
+  `/car-care/*`, their Gujarati twins under `/gu/` and `404.html` on every build/dev start. The text is
+  in `src/content/services.js`, `src/content/guides.js` and `src/content/gu.js` (Gujarati); the logo strip
+  is `src/data/car-makes.js`. The generated folders are git-ignored; edit the content files, not the output.
 - **Structured data** (AutoRepair, Service, WebSite, WebPage, BreadcrumbList, FAQPage, Article,
   VideoObject) comes from `scripts/site/schema.js`. Every page points to one business `@id`.
 - **FAQ** and the home service cards: `src/data/faq.js` and `coreServices` in `src/data/services.js`.
