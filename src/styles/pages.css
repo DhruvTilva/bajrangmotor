@@ -213,3 +213,33 @@ html.is-gu :is(.prose h2, .related__title, .visit-card__title) { line-height: 1.
 .light p b { color: var(--c-text); }
 
 @media print { .share-btn, .finder, .symptoms { display: none !important; } }
+
+/* ── Free car tools ─────────────────────────────────────────────────────── */
+.tool { margin: 0 0 2.5rem; padding: clamp(1.1rem, 3vw, 1.75rem); border: 1px solid var(--c-line); border-top: 3px solid var(--c-blue); background: var(--c-bg-2); border-radius: var(--radius); display: grid; gap: 1.1rem; }
+.tool__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; }
+.tool__field { display: grid; gap: 0.4rem; }
+.tool__label { font: 600 0.78rem/1.4 var(--f-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--c-dim); margin: 0; }
+html.is-gu .tool__label { letter-spacing: 0; text-transform: none; font-size: 0.95rem; }
+.tool input:not([type='checkbox']) { width: 100%; min-height: 3rem; padding: 0.65rem 0.85rem; font: 600 1.15rem/1.3 var(--f-body); color: var(--c-text); background: var(--c-bg); border: 1px solid rgba(236, 232, 225, 0.28); border-radius: var(--radius); color-scheme: dark; }
+.tool input:focus-visible { outline: 2px solid var(--c-blue); outline-offset: 2px; border-color: var(--c-blue); }
+.tool__hint { color: var(--c-dim); font-size: 0.92rem; margin: 0; }
+.tool__check { display: flex; gap: 0.6rem; align-items: center; color: var(--c-muted); }
+.tool__check input { width: 1.15rem; height: 1.15rem; accent-color: var(--c-blue); }
+.tool > .btn { justify-self: start; }
+.tool__result:empty { display: none; }
+.tool__result { padding-top: 1.1rem; border-top: 1px solid var(--c-line); }
+.tool__result p { margin: 0 0 0.75rem; color: var(--c-muted); }
+.tool__big { font: 800 clamp(1.6rem, 4vw, 2.4rem)/1.15 var(--f-display); color: var(--c-text) !important; }
+.tool__big span { display: block; font-size: 0.55em; font-weight: 600; color: var(--c-muted); margin-top: 0.3rem; }
+.tool__sub { margin: 1.4rem 0 0.6rem; font-size: 1.1rem; }
+.tool__facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.6rem; margin: 0 0 1rem; }
+.tool__facts div { padding: 0.65rem 0.8rem; background: var(--c-bg-3); border-radius: var(--radius); }
+.tool__facts dt { font: 600 0.72rem/1.4 var(--f-label); letter-spacing: 0.1em; text-transform: uppercase; color: var(--c-dim); }
+html.is-gu .tool__facts dt { letter-spacing: 0; text-transform: none; font-size: 0.85rem; }
+.tool__facts dd { margin: 0.2rem 0 0; font-weight: 700; color: var(--c-text); }
+.tool__verdict { padding: 0.75rem 1rem; border-left: 3px solid var(--c-ok); background: rgba(87, 227, 166, 0.08); color: var(--c-text) !important; border-radius: 0 var(--radius) var(--radius) 0; }
+.tool__verdict--check { border-color: var(--c-amber); background: rgba(255, 181, 74, 0.09); }
+.tool__verdict--replace { border-color: var(--c-red); background: rgba(255, 77, 46, 0.08); }
+.tool__error { color: var(--c-amber) !important; }
+.tool-card { padding: clamp(1.2rem, 3vw, 1.75rem); }
+.tool-card__go { display: inline-block; margin-top: 0.75rem; font: 600 0.85rem/1.4 var(--f-label); letter-spacing: 0.1em; text-transform: uppercase; color: var(--c-blue); }

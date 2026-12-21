@@ -20,6 +20,7 @@ import { guides } from '../../src/content/guides.js';
 import { servicesGu, guidesGu, hubGu, chromeGu } from '../../src/content/gu.js';
 import { carMakes } from '../../src/data/car-makes.js';
 import { problems, problemLabels } from '../../src/content/problems.js';
+import { tools, toolsHub, toolsPublished } from '../../src/content/tools.js';
 import { page as guPage, ui as guUi, title as guTitle } from '../../src/i18n/gu.js';
 import * as S from './schema.js';
 
@@ -235,8 +236,8 @@ export const footerNav = (lang = 'en') => {
   const p = prefix(lang);
   const t =
     lang === 'gu'
-      ? ['3D વ્હીલ અલાઈનમેન્ટ', 'વ્હીલ બેલેન્સીંગ', 'ટાયર અને પંક્ચર', 'કાર રીપેર અને સર્વિસ', 'કાર સંભાળ માર્ગદર્શિકા', 'ઓઈલ ચેન્જ અને ફિલ્ટર']
-      : ['3D wheel alignment', 'Wheel balancing', 'Tyres &amp; punctures', 'Car repair &amp; service', 'Car-care guides', 'Oil &amp; filter change'];
+      ? ['3D વ્હીલ અલાઈનમેન્ટ', 'વ્હીલ બેલેન્સીંગ', 'ટાયર અને પંક્ચર', 'કાર રીપેર અને સર્વિસ', 'કાર સંભાળ માર્ગદર્શિકા', 'ઓઈલ ચેન્જ અને ફિલ્ટર', 'મફત કાર ટૂલ્સ']
+      : ['3D wheel alignment', 'Wheel balancing', 'Tyres &amp; punctures', 'Car repair &amp; service', 'Car-care guides', 'Oil &amp; filter change', 'Free car tools'];
   const other = lang === 'gu' ? '<a href="/" hreflang="en" lang="en">English</a>' : '<a href="/gu/" hreflang="gu" lang="gu">ગુજરાતી</a>';
   return `<nav class="footer__nav" aria-label="${lang === 'gu' ? 'સેવાઓ અને માર્ગદર્શિકા' : 'Services and guides'}">
       <a href="${p}/services/wheel-alignment/">${t[0]}</a>
@@ -245,6 +246,7 @@ export const footerNav = (lang = 'en') => {
       <a href="${p}/services/car-repair/">${t[3]}</a>
       <a href="${p}/services/oil-change/">${t[5]}</a>
       <a href="${p}/car-care/">${t[4]}</a>
+      <a href="${p}/tools/">${t[6]}</a>
       ${other}
     </nav>`;
 };
@@ -352,7 +354,7 @@ const heroPhoto = (img, caption, lang) => `<figure class="photo page-hero__photo
         ${caption ? `<figcaption><span>${L(lang).realPhoto}</span>${esc(caption)}</figcaption>` : ''}
       </figure>`;
 
-function layout({ path, lang = 'en', alternates, title, description, ogImage, ogType = 'website', graph, body, noindex = false, preloadImage }) {
+function layout({ path, lang = 'en', alternates, title, description, ogImage, ogType = 'website', graph, body, noindex = false, preloadImage, script }) {
   const gu = lang === 'gu';
   const hreflang = alternates
     ? `\n  <link rel="alternate" hreflang="en" href="{{siteUrl}}${alternates.en}" />\n  <link rel="alternate" hreflang="gu" href="{{siteUrl}}${alternates.gu}" />\n  <link rel="alternate" hreflang="x-default" href="{{siteUrl}}${alternates.en}" />`
@@ -397,7 +399,7 @@ function layout({ path, lang = 'en', alternates, title, description, ogImage, og
   </script>
   ${S.jsonLd(graph)}
   <!-- @head-extra -->
-  <script type="module" src="/src/page.js"></script>
+  <script type="module" src="/src/page.js"></script>${script ? `\n  <script type="module" src="${script}"></script>` : ''}
 </head>
 <body class="page">
   ${header(path, lang, alternates ? (gu ? alternates.en : alternates.gu) : null)}
@@ -487,7 +489,7 @@ function problemPage(en, lang) {
           ${shareButton(lang, x.h1, path)}
         </div>
       </div>
-      ${x.image ? `<figure class="photo page-hero__photo"><div class="photo__frame"><img src="${x.image.src}" alt="${esc(x.image.alt)}" width="${x.image.w}" height="${x.image.h}" fetchpriority="high" decoding="async" /></div><figcaption><span>${t.stock}</span>${lang === 'gu' ? 'સ્ટોક ફોટો, Wikimedia Commons. ક્રેડિટ: ' : 'Stock photo, Wikimedia Commons. Credits: '}<a href="/credits.html">${lang === 'gu' ? 'અહીં' : 'here'}</a></figcaption></figure>` : ''}
+      ${x.image ? `<figure class="photo page-hero__photo"><div class="photo__frame"><img src="${x.image.src}" alt="${esc(x.image.alt)}" width="${x.image.w}" height="${x.image.h}" fetchpriority="high" decoding="async" /></div><figcaption>${x.image.stock ? `<span>${t.stock}</span>${lang === 'gu' ? 'સ્ટોક ફોટો, Wikimedia Commons. ક્રેડિટ: ' : 'Stock photo, Wikimedia Commons. Credits: '}<a href="/credits.html">${lang === 'gu' ? 'અહીં' : 'here'}</a>` : `<span>${c.realPhoto}</span>${lang === 'gu' ? 'બજરંગ મોટર્સ, રાજુલાનું વર્કશોપ.' : 'The Bajrang Motors workshop, Rajula.'}`}</figcaption></figure>` : ''}
     </header>
     <div class="page-body">
       <article class="prose">
@@ -542,6 +544,17 @@ const guideCards = (slugs, lang, title = L(lang).guides) => {
       </section>`
     : '';
 };
+
+const toolCards = (lang, slugs = tools.map((x) => x.slug)) => {
+  const gu = lang === 'gu';
+  return `<section class="related" aria-labelledby="tools-title">
+        <h2 class="related__title" id="tools-title">${gu ? 'મફત કાર ટૂલ્સ' : 'Free car tools'}</h2>
+        <div class="related__grid">${tools
+          .filter((x) => slugs.includes(x.slug))
+          .map((x) => `<a class="link-card related__card" href="${prefix(lang)}/tools/${x.slug}/"><span class="link-card__k">${gu ? 'ટૂલ' : 'Tool'}</span><span class="link-card__t">${esc(x[lang].short)}</span><span class="link-card__arrow" aria-hidden="true">→</span></a>`)
+          .join('')}</div>
+      </section>`;
+};
 const pageFaq = (items, lang) => `<section class="faq faq--page" aria-labelledby="page-faq-title">
         <h2 class="related__title" id="page-faq-title">${L(lang).questions}</h2>
         <div class="faq__list">${items
@@ -582,7 +595,8 @@ function servicePage(en, lang) {
     ${brandStrip(lang)}
     ${pageFaq(p.faq, lang)}
     ${relatedCards(p.related, lang)}
-    ${guideCards(p.guides, lang)}`;
+    ${guideCards(p.guides, lang)}
+    ${{ tyres: toolCards(lang, ['tyre-age-checker', 'tyre-size-calculator']), 'oil-change': toolCards(lang, ['service-reminder']) }[p.slug] || ''}`;
   const alternates = pair(path);
   return {
     path,
@@ -678,9 +692,110 @@ function careHub(lang) {
         )
         .join('\n      ')}
     </div>
+    ${toolCards(lang)}
     ${relatedCards(['wheel-alignment', 'wheel-balancing', 'tyres', 'car-repair', 'oil-change'], lang)}`;
   const alternates = pair(path);
   return { path, file: `${path.slice(1)}index.html`, html: layout({ path, lang, alternates, title, description, ogImage: '/og/car-repair.jpg', graph, body }), lastmod: newest(...guides.map((g) => g.updated), ...problems.map((x) => x.updated)), alternates, images: guides.map((g) => g.image.src) };
+}
+
+
+// ── Free car tools ──────────────────────────────────────────────────────────
+const field = (name, label, attrs = '', hint = '') =>
+  `<label class="tool__field"><span class="tool__label">${esc(label)}</span><input name="${name}" ${attrs} />${hint ? `<small class="tool__hint">${esc(hint)}</small>` : ''}</label>`;
+
+function toolForm(slug, f) {
+  const inner = {
+    'tyre-age-checker': () => field('code', f.code, 'inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required placeholder="2321"', f.hint),
+    'tyre-size-calculator': () =>
+      field('size', f.size, 'autocomplete="off" required placeholder="185/65 R15 88H" autocapitalize="characters"', f.hint) +
+      field('compare', f.compare, 'autocomplete="off" placeholder="195/55 R16" autocapitalize="characters"', f.compareHint),
+    'service-reminder': () =>
+      `<div class="tool__grid">${field('lastDate', f.lastDate, 'type="date" required')}${field('lastKm', f.lastKm, 'type="number" inputmode="numeric" min="0" step="1" required placeholder="42000"')}${field('nowKm', f.nowKm, 'type="number" inputmode="numeric" min="0" step="1" placeholder="47500"')}${field('perMonth', f.perMonth, 'type="number" inputmode="numeric" min="0" step="50" value="1000"')}${field('intervalKm', f.intervalKm, 'type="number" inputmode="numeric" min="1000" step="500" value="10000" required')}${field('intervalMonths', f.intervalMonths, 'type="number" inputmode="numeric" min="1" max="36" value="12" required')}</div>
+        <p class="tool__hint">${esc(f.hint)}</p>
+        <label class="tool__check"><input type="checkbox" name="remember" /> <span>${esc(f.remember)}</span></label>`,
+  }[slug]();
+  return `<form class="tool" data-tool="${slug}" novalidate>
+        ${inner}
+        <button class="btn btn--primary" type="submit">${esc(f.submit)}</button>
+        <div class="tool__result" data-tool-result aria-live="polite"></div>
+        <noscript><p class="tool__hint">JavaScript is needed for this tool. The guide below explains how to work it out yourself.</p></noscript>
+      </form>`;
+}
+
+function toolPage(x, lang) {
+  const gu = lang === 'gu';
+  const d = x[lang];
+  const t = L(lang);
+  const hub = toolsHub[lang];
+  const path = `${prefix(lang)}/tools/${x.slug}/`;
+  const trail = [[t.home, `${prefix(lang)}/`], [hub.short, `${prefix(lang)}/tools/`], [d.short, path]];
+  const graph = [
+    S.webPage({ path, name: d.title, description: d.description, lang: gu ? 'gu-IN' : 'en-IN', breadcrumb: true,
+      extra: { mainEntity: { '@type': 'WebApplication', name: d.h1, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any (web browser)', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' }, provider: { '@id': S.BUSINESS_ID } } } }),
+    S.breadcrumbList(path, trail),
+    S.businessEntity(),
+    S.faqPage(path, d.faq),
+  ];
+  const others = tools.filter((o) => o.slug !== x.slug);
+  const body = `    ${crumbs(trail)}
+    <header class="page-hero page-hero--hub">
+      <div class="page-hero__text">
+        <p class="kicker">${esc(hub.kicker)}</p>
+        <h1 class="page-hero__title">${esc(d.h1)}</h1>
+        <p class="lead">${esc(d.lead)}</p>
+      </div>
+    </header>
+    <div class="page-body">
+      <article class="prose">
+        ${toolForm(x.slug, d.form)}
+        ${d.body.map(block).join('\n        ')}
+        <div class="btn-row">${shareButton(lang, d.h1, path)}</div>
+      </article>
+      ${visitCard(gu ? d.short : d.short.toLowerCase(), lang)}
+    </div>
+    ${pageFaq(d.faq, lang)}
+    <section class="related" aria-labelledby="more-tools-title">
+      <h2 class="related__title" id="more-tools-title">${gu ? 'બીજા મફત ટૂલ્સ' : 'More free tools'}</h2>
+      <div class="related__grid">${others
+        .map((o) => `<a class="link-card related__card" href="${prefix(lang)}/tools/${o.slug}/"><span class="link-card__k">${gu ? 'ટૂલ' : 'Tool'}</span><span class="link-card__t">${esc(o[lang].short)}</span><span class="link-card__arrow" aria-hidden="true">→</span></a>`)
+        .join('')}</div>
+    </section>
+    ${relatedCards(x.related, lang)}`;
+  const alternates = pair(path);
+  return { path, file: `${path.slice(1)}index.html`, html: layout({ path, lang, alternates, title: d.title, description: d.description, ogImage: x.og, graph, body, script: '/src/tools.js' }), lastmod: toolsPublished, alternates };
+}
+
+function toolsHubPage(lang) {
+  const gu = lang === 'gu';
+  const h = toolsHub[lang];
+  const t = L(lang);
+  const path = `${prefix(lang)}/tools/`;
+  const trail = [[t.home, `${prefix(lang)}/`], [h.short, path]];
+  const graph = [
+    S.webPage({ path, name: h.title, description: h.description, lang: gu ? 'gu-IN' : 'en-IN', type: 'CollectionPage', breadcrumb: true }),
+    S.breadcrumbList(path, trail),
+    S.businessEntity(),
+  ];
+  const body = `    ${crumbs(trail)}
+    <header class="page-hero page-hero--hub">
+      <div class="page-hero__text">
+        <p class="kicker">${esc(h.kicker)}</p>
+        <h1 class="page-hero__title">${esc(h.h1)}</h1>
+        <p class="lead">${esc(h.lead)}</p>
+      </div>
+    </header>
+    <div class="guide-grid tool-grid">
+      ${tools
+        .map((x) => `<article class="care-card guide-card tool-card">
+        <h2 class="svc-card__title"><a class="svc-card__link" href="${path}${x.slug}/">${esc(x[lang].h1)}</a></h2>
+        <p class="care-card__body">${esc(x[lang].card)}</p>
+        <span class="tool-card__go" aria-hidden="true">${esc(h.open)} →</span>
+      </article>`)
+        .join('\n      ')}
+    </div>
+    ${guideCards(guides.map((g) => g.slug), lang)}`;
+  const alternates = pair(path);
+  return { path, file: `${path.slice(1)}index.html`, html: layout({ path, lang, alternates, title: h.title, description: h.description, ogImage: '/og/tool-tyre-age-checker.jpg', graph, body }), lastmod: toolsPublished, alternates };
 }
 
 function notFound() {
@@ -698,7 +813,7 @@ function notFound() {
 }
 
 // ── Entry point ─────────────────────────────────────────────────────────────
-export const GENERATED_DIRS = ['gu', 'services', 'car-care'];
+export const GENERATED_DIRS = ['gu', 'services', 'car-care', 'tools'];
 
 export function generateSite(root) {
   const indexHtml = readFileSync(join(root, 'index.html'), 'utf8');
@@ -716,6 +831,8 @@ export function generateSite(root) {
       careHub(lang),
       ...guides.map((g) => guidePage(g, lang)),
       ...problems.map((x) => problemPage(x, lang)),
+      toolsHubPage(lang),
+      ...tools.map((x) => toolPage(x, lang)),
     ]),
     notFound(),
   ];

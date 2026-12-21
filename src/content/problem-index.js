@@ -11,4 +11,8 @@ export const problemIndex = [
   { slug: 'dashboard-warning-lights', en: 'Warning light on dashboard', gu: 'ડેશબોર્ડ પર લાઈટ થઈ' },
   { slug: 'electric-car-tyre-care', en: 'EV tyres wear fast', gu: 'EV ના ટાયર ઝડપથી ઘસાય' },
   { slug: 'car-noise-over-bumps', en: 'Noise over bumps', gu: 'બમ્પ પર અવાજ આવે' },
+  { slug: 'car-brakes-making-noise', en: 'Brakes making noise', gu: 'બ્રેકમાંથી અવાજ આવે' },
+  { slug: 'car-mileage-dropping', en: 'Mileage dropping', gu: 'એવરેજ ઘટી ગઈ' },
+  { slug: 'flat-tyre-what-to-do', en: 'Flat tyre / puncture', gu: 'ટાયર પંક્ચર થયું' },
+  { slug: 'cng-car-problems', en: 'CNG car problems', gu: 'CNG ગાડીની તકલીફ' },
 ];

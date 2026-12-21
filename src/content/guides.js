@@ -164,4 +164,93 @@ export const guides = [
     ],
     services: ['car-repair', 'tyres'],
   },
+  {
+    slug: 'summer-car-care',
+    published: '2026-12-21',
+    updated: '2026-12-21',
+    title: 'Summer Car Care for Gujarat Heat: 8 Simple Tips | Bajrang Motors',
+    description:
+      'Keep your car safe in Gujarat’s summer heat: coolant, tyres, battery, AC and parking tips. Short, simple checks from Bajrang Motors, Rajula.',
+    h1: 'Summer car care: beat the Gujarat heat',
+    lead:
+      'Summer in Saurashtra is hard on cars. Heat pushes up tyre pressure, drains batteries, and makes engines and AC work harder. These short checks prevent most summer breakdowns.',
+    image: { src: '/media/garage-forecourt.webp', w: 1920, h: 1568, alt: 'Cars on the sunny forecourt of Bajrang Motors, Rajula, in front of its two repair bays' },
+    og: '/og/summer-car-care.jpg',
+    body: [
+      {
+        h2: 'Before the heat starts',
+        list: [
+          'Coolant: check the level when the engine is cold, and use proper coolant, not only water.',
+          'Battery: heat is the biggest enemy of batteries. If yours is 3 years or older, get it tested.',
+          'AC: if it cools less than last year, get it checked before peak summer.',
+          'Wiper blades and washer fluid: dust storms need clean glass.',
+        ],
+      },
+      {
+        h2: 'Tyres in the heat',
+        p: [
+          'Check pressure in the morning, before driving, when the tyres are cold. Hot tyres read higher, and that is normal: do not let air out of a hot tyre. Look for cracks in the rubber, which heat and sun make worse.',
+        ],
+      },
+      {
+        h2: 'Every day',
+        list: [
+          'Park in shade, or use a sunshade on the windscreen.',
+          'Keep an eye on the temperature gauge, especially in slow traffic.',
+          'Do not leave lighters, aerosol cans, power banks or medicines in a parked car.',
+          'Carry drinking water on long drives.',
+        ],
+      },
+      { note: 'If the temperature gauge goes into the red, pull over and switch off. Do not open the radiator cap while the engine is hot.' },
+    ],
+    services: ['car-repair', 'tyres'],
+  },
+  {
+    slug: 'monsoon-car-care',
+    published: '2026-12-21',
+    updated: '2026-12-21',
+    title: 'Monsoon Car Care: Tyres, Brakes & Waterlogging Tips | Bajrang Motors',
+    description:
+      'Get your car ready for the monsoon: tyres, wipers, brakes, lights and what to do in waterlogged roads. Simple tips from Bajrang Motors, Rajula.',
+    h1: 'Monsoon car care: drive safe in the rain',
+    lead:
+      'Rain cuts grip, hides potholes and can flood an engine. A few checks before June, and a few habits in the rain, keep you safe and save costly repairs.',
+    image: { src: '/media/garage-front.webp', w: 1600, h: 1626, alt: 'The front of Bajrang Motors on Jafrabad Road, Rajula, with its blue shed and signboard' },
+    og: '/og/monsoon-car-care.jpg',
+    body: [
+      {
+        h2: 'Before the rains',
+        list: [
+          'Tyres: enough tread to clear water. Worn tyres skid easily on wet roads.',
+          'Wiper blades: replace them if they streak or squeak.',
+          'Brakes: get them checked if they feel weak or make noise.',
+          'Lights and indicators: all working, so others can see you in heavy rain.',
+          'Door and boot rubber seals: no leaks into the cabin.',
+        ],
+      },
+      {
+        h2: 'Driving in the rain',
+        list: [
+          'Slow down and keep double the usual distance from the car ahead.',
+          'Brake gently and early. Avoid sudden steering.',
+          'Turn on headlights in heavy rain; do not use hazard lights while moving.',
+          'Drive slowly through puddles: they can hide deep potholes.',
+        ],
+      },
+      {
+        h2: 'Waterlogged roads',
+        p: [
+          'Do not drive through water you cannot see the bottom of, or water above the middle of the wheel. If you must cross, go slowly in first gear without stopping. If the engine stops in deep water, do not try to restart it: water sucked into the engine can cause serious damage. Push the car out or call for help.',
+        ],
+      },
+      {
+        h2: 'After the monsoon',
+        p: [
+          'Potholes knock wheels out of alignment and balance. If the car pulls or the steering shakes after the rains, get an alignment and balancing check.',
+        ],
+      },
+      { note: 'If your car was standing in flood water, do not start it. Have it checked first.' },
+    ],
+    services: ['wheel-alignment', 'tyres'],
+  },
 ];
