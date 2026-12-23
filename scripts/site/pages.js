@@ -339,12 +339,21 @@ const visitCard = (topic, lang) => {
       </aside>`;
 };
 
+
+// Corrections: an easy way to report a mistake (trust and update policy).
+const correctionNote = (lang, title) =>
+  `<p class="prose__note prose__note--fix">${lang === 'gu' ? 'આ પેજમાં કોઈ ભૂલ દેખાઈ? અમને જણાવો:' : 'Spotted a mistake on this page? Tell us:'} <a href="mailto:{{email}}?subject=${encodeURIComponent((lang === 'gu' ? 'ભૂલ: ' : 'Correction: ') + title)}">{{email}}</a> ${lang === 'gu' ? 'કે' : 'or'} <a href="tel:{{phone.tel}}">{{phone.display}}</a>. ${lang === 'gu' ? 'અમે તપાસીને સુધારીએ છીએ અને તારીખ અપડેટ કરીએ છીએ.' : 'We check it, fix it and update the date.'}</p>`;
+
 function block(b) {
   if (b.note) return `<p class="prose__note">${esc(b.note)}</p>`;
   const h = `<h2>${esc(b.h2)}</h2>`;
   if (b.p) return h + b.p.map((t) => `<p>${esc(t)}</p>`).join('');
   if (b.list) return h + `<ul class="prose__list">${b.list.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`;
   if (b.steps) return h + `<ol class="prose__steps">${b.steps.map((t) => `<li>${esc(t)}</li>`).join('')}</ol>`;
+  if (b.table)
+    return h + `<div class="table-wrap"><table class="compare"><thead><tr>${b.table.cols.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${b.table.rows
+      .map((r) => `<tr>${r.map((c, i) => (i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`)).join('')}</tr>`)
+      .join('')}</tbody></table></div>`;
   if (b.checklist)
     return h + `<ul class="checklist">${b.checklist.map((t) => `<li><label><input type="checkbox" /> <span>${esc(t)}</span></label></li>`).join('')}</ul>`;
   return '';
@@ -493,6 +502,7 @@ function problemPage(en, lang) {
         <p class="kicker">${t.kicker}</p>
         <h1 class="page-hero__title">${esc(x.h1)}</h1>
         <div class="answer"><p class="answer__label">${t.inShort}</p><p class="answer__text">${esc(x.answer)}</p></div>
+        <p class="page-hero__meta">${c.byline} <time datetime="${en.updated}">${new Date(en.updated).toLocaleDateString(lang === 'gu' ? 'gu-IN' : 'en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</time></p>
         <div class="btn-row">
           <a class="btn btn--primary" href="tel:{{phone.tel}}">${c.callNumber} {{phone.display}}</a>
           ${shareButton(lang, x.h1, path)}
@@ -508,6 +518,7 @@ function problemPage(en, lang) {
         ${x.stop?.length ? `<div class="stop-box"><h2>${t.stop}</h2><ul>${x.stop.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>` : ''}
         ${list(t.fix, x.fix)}
         <p class="prose__note">${esc(t.reviewed)}</p>
+        ${correctionNote(lang, x.h1)}
       </article>
       ${visitCard(x.short, lang)}
     </div>
@@ -643,6 +654,7 @@ function guidePage(en, lang) {
     <div class="page-body">
       <article class="prose">
         ${g.body.map(block).join('\n        ')}
+        ${correctionNote(lang, g.h1)}
       </article>
       ${visitCard(t.myCar, lang)}
     </div>
@@ -860,6 +872,7 @@ function brandPage(x, lang) {
         <h2>${esc(b.recallTitle)}</h2>
         <p>${esc(b.recall)}</p>
         <p class="prose__note">${esc(b.note)}</p>
+        ${correctionNote(lang, d.h1)}
       </article>
       ${visitCard(gu ? d.short : `my ${x.make}`, lang)}
     </div>

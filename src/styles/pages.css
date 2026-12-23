@@ -249,3 +249,14 @@ html.is-gu .tool__facts dt { letter-spacing: 0; text-transform: none; font-size:
 .brand-card__icon { width: 2.4rem; height: 2.4rem; fill: var(--c-muted); margin-bottom: 0.9rem; }
 .brands-note { margin: 0 var(--gutter) clamp(2.5rem, 6vw, 4rem); max-width: 60rem; }
 .page-hero__text .answer { margin-top: 1.25rem; }
+
+/* Comparison tables in guides */
+.table-wrap { overflow-x: auto; margin: 0 0 1.5rem; border: 1px solid var(--c-line); border-radius: var(--radius); }
+.compare { width: 100%; min-width: 34rem; border-collapse: collapse; font-size: 0.95rem; }
+.compare th, .compare td { padding: 0.75rem 0.9rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--c-line); }
+.compare thead th { font: 600 0.75rem/1.4 var(--f-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--c-blue); background: var(--c-bg-2); }
+html.is-gu .compare thead th { letter-spacing: 0; text-transform: none; font-size: 0.9rem; }
+.compare tbody th { font-weight: 700; color: var(--c-text); background: var(--c-bg-2); white-space: nowrap; }
+.compare td { color: var(--c-muted); }
+.compare tr:last-child > * { border-bottom: 0; }
+.prose__note--fix { margin-top: 0.75rem; }

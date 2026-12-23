@@ -2,7 +2,7 @@
 // CAR-CARE GUIDES — practical, general advice tied to the workshop's real services.
 // Rendered to /car-care/<slug>/ at build time (scripts/site/pages.js).
 // Keep advice general and safe; never promise a diagnosis online.
-// body blocks: { h2, p: [...] } | { h2, list: [...] } | { h2, checklist: [...] } | { note }
+// body blocks: { h2, p: [...] } | { h2, list: [...] } | { h2, checklist: [...] } | { h2, table: { cols, rows } } | { note }
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const guides = [
@@ -25,6 +25,20 @@ export const guides = [
           'Wheel alignment sets the angles of the wheels relative to the car and to each other. It fixes pulling to one side, an off-centre steering wheel and tyres wearing on one edge.',
           'Wheel balancing evens out the weight around each wheel and tyre. It fixes shaking in the steering wheel, seat or floor at speed.',
         ],
+      },
+      {
+        h2: 'Alignment vs balancing at a glance',
+        table: {
+          cols: ['', 'Wheel alignment', 'Wheel balancing'],
+          rows: [
+            ['Fixes', 'Car pulling to one side, crooked steering wheel, tyres wearing on one edge', 'Shaking in the steering, seat or floor at speed'],
+            ['When you feel it', 'At any speed, on a straight road', 'Mostly between 60 and 100 km/h'],
+            ['What is adjusted', 'Wheel angles: toe, camber and caster', 'Weight around each wheel and tyre'],
+            ['Machine used', '3D camera alignment machine, car stays on the ramp', 'Balancing machine, each wheel comes off'],
+            ['Time at our workshop', 'About 30 to 45 minutes', 'About 30 minutes for four wheels'],
+            ['When to do it', 'After pothole hits, new tyres, suspension work, or every 5,000 to 10,000 km', 'With every new tyre or puncture repair, or when vibration starts'],
+          ],
+        },
       },
       {
         h2: 'Which one does my car need?',
