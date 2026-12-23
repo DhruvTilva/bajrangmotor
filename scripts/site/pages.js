@@ -269,7 +269,7 @@ function header(path, lang, alternate) {
       ${navLinks(lang).map(([h, l]) => link(h, l)).join('\n      ')}
     </nav>
     <div class="nav__actions">
-      <a class="lang-toggle" href="${toggleHref}" hreflang="${lang === 'gu' ? 'en' : 'gu'}" aria-label="${toggleLabel}" data-lang-link><span class="lang-toggle__opt lang-toggle__opt--en" lang="en">EN</span><span class="lang-toggle__opt lang-toggle__opt--gu" lang="gu">ગુજરાતી</span></a>
+      <a class="lang-toggle" href="${toggleHref}" hreflang="${lang === 'gu' ? 'en' : 'gu'}" aria-label="${toggleLabel}" data-lang-link><span class="lang-toggle__opt lang-toggle__opt--en" lang="en">EN</span> <span class="lang-toggle__opt lang-toggle__opt--gu" lang="gu">ગુજરાતી</span></a>
       <a class="nav__call btn btn--small" href="tel:{{phone.tel}}">${phoneSvg}<span>{{phone.display}}</span></a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle><span class="sr-only">${t.menu}</span><i></i><i></i></button>
