@@ -39,7 +39,7 @@ export const tools = [
       form: { code: '4-digit date code', hint: 'Example: 2321 = week 23 of 2021', submit: 'Check age' },
       body: [
         { h2: 'Where to find the code', p: ['Look on the side wall of the tyre for the letters “DOT”. At the end of that line is a 4-digit number, often inside an oval. The first two digits are the week, the last two are the year. So 2321 means the 23rd week of 2021. The code may be on one side only, so check both sides.'] },
-        { h2: 'How old is too old?', list: ['Under 5 years: fine, if the tread and rubber are good.', '5 years or more: get the tyre checked every year.', 'Around 6 years and more: most makers and fitters advise replacing it, even if the tread looks fine. Old rubber hardens and can crack.', 'Heat and sun, like a Gujarat summer, age tyres faster.'] },
+        { h2: 'How old is too old?', list: ['Under 5 years: fine, if the tread and rubber are good.', '5 years or more: get the tyre checked every year.', '6 years or more: many car makers advise replacing it, even if the tread looks fine, and tyre makers set 10 years as the outer limit. Old rubber hardens and can crack.', 'Heat and sun, like a Gujarat summer, age tyres faster.'] },
         { note: 'Also check the spare: it is often the oldest tyre on the car.' },
       ],
       faq: [
@@ -57,7 +57,7 @@ export const tools = [
       form: { code: '4 આંકડાનો તારીખ કોડ', hint: 'ઉદાહરણ: 2321 = 2021નું 23મું અઠવાડિયું', submit: 'ઉંમર જુઓ' },
       body: [
         { h2: 'કોડ ક્યાં મળે?', p: ['ટાયરની બાજુ પર “DOT” અક્ષર શોધો. તે લાઈનના છેડે 4 આંકડાનો નંબર હોય છે, ઘણી વાર ગોળ ખાનામાં. પહેલા બે આંકડા અઠવાડિયું, છેલ્લા બે વર્ષ. એટલે 2321 એટલે 2021નું 23મું અઠવાડિયું. કોડ એક જ બાજુ હોઈ શકે, એટલે બંને બાજુ જુઓ.'] },
-        { h2: 'કેટલું જૂનું ટાયર વધારે જૂનું?', list: ['5 વર્ષથી ઓછું: ગ્રીપ અને રબર સારા હોય તો બરાબર.', '5 વર્ષ કે વધુ: દર વર્ષે ટાયર ચેક કરાવો.', 'લગભગ 6 વર્ષ અને વધુ: મોટાભાગની કંપનીઓ અને ફીટર બદલવાની સલાહ આપે છે, ગ્રીપ સારી દેખાય તો પણ. જૂનું રબર કડક થાય છે અને તિરાડ પડી શકે.', 'ગરમી અને તડકો, જેમ કે ગુજરાતનો ઉનાળો, ટાયરને ઝડપથી જૂના કરે છે.'] },
+        { h2: 'કેટલું જૂનું ટાયર વધારે જૂનું?', list: ['5 વર્ષથી ઓછું: ગ્રીપ અને રબર સારા હોય તો બરાબર.', '5 વર્ષ કે વધુ: દર વર્ષે ટાયર ચેક કરાવો.', '6 વર્ષ કે વધુ: ઘણી ગાડી કંપનીઓ બદલવાની સલાહ આપે છે, ગ્રીપ સારી દેખાય તો પણ, અને ટાયર કંપનીઓ 10 વર્ષને છેલ્લી મર્યાદા ગણે છે. જૂનું રબર કડક થાય છે અને તિરાડ પડી શકે.', 'ગરમી અને તડકો, જેમ કે ગુજરાતનો ઉનાળો, ટાયરને ઝડપથી જૂના કરે છે.'] },
         { note: 'સ્ટેપની પણ ચેક કરો: ઘણી વાર ગાડીનું સૌથી જૂનું ટાયર એ જ હોય છે.' },
       ],
       faq: [

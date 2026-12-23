@@ -17,7 +17,7 @@ export const servicePages = [
     updated: '2026-12-21',
     title: '3D Wheel Alignment in Rajula | Bajrang Motors',
     description:
-      'Computerised 3D wheel alignment at Bajrang Motors, Jafrabad Road, Rajula. Stop the car pulling, straighten the steering and save your tyres. Call +91 98259 52459.',
+      'Computerised 3D wheel alignment at Bajrang Motors, Rajula. Stop the car pulling, straighten the steering and save your tyres. Call +91 98259 52459.',
     kicker: 'Service · 3D wheel alignment',
     h1: 'Computerised 3D Wheel Alignment in Rajula',
     lead:
@@ -75,7 +75,7 @@ export const servicePages = [
     updated: '2026-12-21',
     title: 'Wheel Balancing in Rajula | Bajrang Motors',
     description:
-      'Computerised wheel balancing at Bajrang Motors, Rajula. Removes steering and seat vibration at highway speed. Jafrabad Road, open Mon–Sat. Call +91 98259 52459.',
+      'Computerised wheel balancing at Bajrang Motors, Rajula. Stops steering and seat vibration at highway speed. Open Mon–Sat. Call +91 98259 52459.',
     kicker: 'Service · Wheel balancing',
     h1: 'Computerised Wheel Balancing in Rajula',
     lead:
@@ -183,7 +183,7 @@ export const servicePages = [
     updated: '2026-12-21',
     title: 'Car Repair & Service in Rajula | Bajrang Motors',
     description:
-      'Car repair and servicing in Rajula: engine work, suspension and steering, battery, oil, filters and coolant. Bajrang Motors, Jafrabad Road. Call +91 98259 52459.',
+      'Car repair and servicing in Rajula: engine, suspension, steering, battery, oil, filters and coolant. Bajrang Motors, Jafrabad Road. Call +91 98259 52459.',
     kicker: 'Service · Car repair & service',
     h1: 'Car Repair & Service in Rajula',
     lead:

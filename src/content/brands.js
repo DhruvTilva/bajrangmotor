@@ -106,7 +106,7 @@ export const brands = [
     workshop: null,
     en: {
       title: 'Hyundai Car Care Tips: Creta, i20, Venue & More | Bajrang Motors',
-      description: 'Simple care tips for Hyundai cars like Creta, i20, Venue and Verna: tyre wear, alignment, diesel filter, automatic gearbox care and mileage. Bajrang Motors, Rajula.',
+      description: 'Care tips for Hyundai Creta, i20, Venue and Verna: tyre wear, alignment, diesel filter, automatic gearbox care and mileage. Bajrang Motors, Rajula.',
       h1: 'Hyundai care tips: Creta, i20, Venue & more',
       short: 'Hyundai',
       answer: 'Hyundai cars are comfortable and well built. What needs the most care is tyres and alignment on the bigger models, the diesel particulate filter on BS6 diesels, and the right fluid service for automatic gearboxes.',
@@ -151,7 +151,7 @@ export const brands = [
     workshop: null,
     en: {
       title: 'Tata Car Care Tips: Nexon, Punch, Tiago & EVs | Bajrang Motors',
-      description: 'Simple care tips for Tata cars like Nexon, Punch, Tiago, Altroz and Tata EVs: tyre wear, alignment, iCNG, diesel filter, battery and mileage. Bajrang Motors, Rajula.',
+      description: 'Care tips for Tata Nexon, Punch, Tiago, Altroz and Tata EVs: tyre wear, alignment, iCNG, diesel filter, battery and mileage. Bajrang Motors, Rajula.',
       h1: 'Tata care tips: Nexon, Punch, Tiago & EVs',
       short: 'Tata',
       answer: 'Tata cars are strong and heavy for their size. That weight is good for safety, but it means tyres, alignment and suspension need regular checks. EVs and iCNG models need a few extra checks.',
@@ -241,7 +241,7 @@ export const brands = [
     workshop: null,
     en: {
       title: 'Toyota Care Tips: Innova, Fortuner, Hyryder & Glanza | Bajrang Motors',
-      description: 'Simple care tips for Toyota Innova, Fortuner, Hyryder and Glanza: tyres for heavy loads, diesel filter, brakes, hybrid care and mileage. Bajrang Motors, Rajula.',
+      description: 'Care tips for Toyota Innova, Fortuner, Hyryder and Glanza: tyres for heavy loads, diesel filter, brakes, hybrid care and mileage. Bajrang Motors, Rajula.',
       h1: 'Toyota care tips: Innova, Fortuner, Hyryder & more',
       short: 'Toyota',
       answer: 'Toyotas are known for lasting long, and many Innovas and Fortuners run very high kilometres with full loads. Tyres, brakes, suspension and the diesel fuel system need the most attention. Hybrids need a couple of simple habits.',
@@ -286,7 +286,7 @@ export const brands = [
     workshop: null,
     en: {
       title: 'Kia Car Care Tips: Seltos, Sonet & Carens | Bajrang Motors',
-      description: 'Simple care tips for Kia Seltos, Sonet and Carens: tyres and alignment, turbo petrol oil, DCT and automatic care, diesel filter and mileage. Bajrang Motors, Rajula.',
+      description: 'Care tips for Kia Seltos, Sonet and Carens: tyres, alignment, turbo petrol oil, DCT gearbox care, diesel filter and mileage. Bajrang Motors, Rajula.',
       h1: 'Kia care tips: Seltos, Sonet & Carens',
       short: 'Kia',
       answer: 'Kia cars share much of their engineering with Hyundai. The main care points are the right engine oil for turbo engines, gentle use of DCT automatics, the diesel particulate filter, and tyres and alignment.',

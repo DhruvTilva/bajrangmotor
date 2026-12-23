@@ -613,7 +613,7 @@ export const problems = [
     services: ['oil-change', 'tyres'],
     en: {
       title: 'Car Mileage Dropping? 7 Simple Reasons & Fixes | Bajrang Motors',
-      description: 'Car giving less mileage than before? Low tyre pressure, a dirty air filter or an overdue service are the usual reasons. Simple checks from Bajrang Motors, Rajula.',
+      description: 'Car giving less mileage? Low tyre pressure, a dirty air filter or an overdue service are the usual reasons. Simple checks from Bajrang Motors, Rajula.',
       h1: 'Car mileage dropping? Check these first',
       alt: 'Checking the engine oil level with the dipstick under an open bonnet',
       answer: 'Start with the cheap things: tyre pressure, the air filter and whether the service is overdue. These three explain most mileage drops. Driving style, AC use and extra weight matter too.',
@@ -693,7 +693,7 @@ export const problems = [
     services: ['tyres', 'wheel-balancing'],
     en: {
       title: 'Flat Tyre or Puncture? What to Do (Tubeless Tips) | Bajrang Motors',
-      description: 'Got a puncture or flat tyre? Stop safely, change to the spare or reach a tyre shop slowly. Tubeless tyre tips and when a tyre cannot be repaired. Bajrang Motors.',
+      description: 'Got a puncture or flat tyre? Stop safely, fit the spare or drive slowly to a tyre shop. Tubeless tips and when a tyre cannot be repaired. Bajrang Motors.',
       h1: 'Flat tyre or puncture? Do this',
       alt: 'Two tyre changer machines and an air compressor along the blue wall of Bajrang Motors, Rajula',
       answer: 'Slow down gently and stop somewhere safe, away from traffic. Put on the hazard lights. Fit the spare, or, if the tyre still holds some air, drive slowly to the nearest tyre shop. Do not drive far on a flat tyre: it destroys the tyre and can damage the rim.',

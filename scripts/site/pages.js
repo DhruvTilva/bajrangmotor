@@ -364,6 +364,10 @@ function layout({ path, lang = 'en', alternates, title, description, ogImage, og
   const hreflang = alternates
     ? `\n  <link rel="alternate" hreflang="en" href="{{siteUrl}}${alternates.en}" />\n  <link rel="alternate" hreflang="gu" href="{{siteUrl}}${alternates.gu}" />\n  <link rel="alternate" hreflang="x-default" href="{{siteUrl}}${alternates.en}" />`
     : '';
+  // Google shows the site name on its own line, so a long title drops the brand suffix
+  // rather than get cut off (social cards keep the full title).
+  const fullTitle = title;
+  title = [...title].length > 60 ? title.replace(/ \| (Bajrang Motors|બજરંગ મોટર્સ)(, (Rajula|રાજુલા))?$/, '') : title;
   return `<!doctype html>
 <html lang="${gu ? 'gu' : 'en'}"${gu ? ' class="is-gu" data-page-lang="gu"' : ''}>
 <head>
@@ -382,13 +386,13 @@ function layout({ path, lang = 'en', alternates, title, description, ogImage, og
   <meta property="og:url" content="{{siteUrl}}${path}" />
   <meta property="og:locale" content="${gu ? 'gu_IN' : 'en_IN'}" />
   ${alternates ? `<meta property="og:locale:alternate" content="${gu ? 'en_IN' : 'gu_IN'}" />` : ''}
-  <meta property="og:title" content="${esc(title)}" />
+  <meta property="og:title" content="${esc(fullTitle)}" />
   <meta property="og:description" content="${esc(description)}" />
   <meta property="og:image" content="{{siteUrl}}${ogImage}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="${esc(title)}" />
+  <meta name="twitter:title" content="${esc(fullTitle)}" />
   <meta name="twitter:description" content="${esc(description)}" />
   <meta name="twitter:image" content="{{siteUrl}}${ogImage}" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />

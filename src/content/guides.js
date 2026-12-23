@@ -56,7 +56,7 @@ export const guides = [
     updated: '2026-12-21',
     title: 'Tyre Care Guide: Pressure, Rotation & When to Replace | Bajrang Motors',
     description:
-      'How to check tyre pressure, spot damage, rotate tyres and know when to replace them, for everyday driving and hot Gujarat summers. From Bajrang Motors, Rajula.',
+      'How to check tyre pressure, spot damage, rotate tyres and know when to replace them, including in hot Gujarat summers. From Bajrang Motors, Rajula.',
     h1: 'Tyre Care: Pressure, Rotation and When to Replace',
     lead:
       'Tyres carry the whole car, steer it and stop it, through four patches of rubber each about the size of your palm. A few minutes of care each month makes them safer and makes them last longer.',
