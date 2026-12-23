@@ -980,3 +980,37 @@ ${pages.filter((p) => !p.noindex).map(url).join('\n')}
 </urlset>
 `;
 }
+
+// /llms.txt: a plain map of the site for AI tools that read it (optional; Google ignores it).
+export function llmsTxt(pages) {
+  const b = business;
+  const pick = (h, re) => (h.match(re) || [])[1]?.replace(/&amp;/g, '&').replace(/&quot;/g, '"');
+  const group = (prefix) =>
+    pages
+      .filter((p) => p.html && !p.noindex && p.path.startsWith(prefix) && p.path !== prefix)
+      .map((p) => `- [${pick(p.html, /<meta property="og:title" content="([^"]*)"/)}](${SITE_URL}${p.path}): ${pick(p.html, /<meta name="description" content="([^"]*)"/)}`)
+      .join('\n');
+  return `# ${b.name} (${b.nameGujarati}), Rajula
+
+> Independent multi-brand car repair workshop in Rajula, Amreli district, Gujarat, India, serving the area for ${b.legacy.years}+ years: computerised 3D wheel alignment, wheel balancing, tyre changing and puncture repair, oil and filter change, and general car repair and service. Not an authorised dealer of any brand.
+
+- Address: ${b.address.street}, ${b.address.landmark}, ${b.address.city} ${b.address.pin}, ${b.address.state}, India
+- Phone: ${b.phone.display} (also ${b.phoneAlt.display})
+- Email: ${b.email}
+- Hours: Monday to Saturday 08:00–20:00; Sunday half day (call first)
+- Map: ${b.links.maps}
+- Languages: Gujarati, Hindi, English. The site is in English and Gujarati (/gu/).
+
+## Services
+${group('/services/')}
+
+## Car problems and car-care guides
+${group('/car-care/')}
+
+## Care tips by car brand
+${group('/cars/')}
+
+## Free car tools
+${group('/tools/')}
+`;
+}

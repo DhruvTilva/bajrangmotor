@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve as resolvePath, join } from 'node:path';
 import { business, whatsappUrl, hoursNote, SITE_URL } from './src/data/business.js';
 import { carBrands } from './src/data/services.js';
-import { generateSite, sitemapXml, injectHomeSections, homeStructuredData, footerNav } from './scripts/site/pages.js';
+import { generateSite, sitemapXml, llmsTxt, injectHomeSections, homeStructuredData, footerNav } from './scripts/site/pages.js';
 
 const root = process.cwd();
 const buildDate = new Date().toISOString().slice(0, 10);
@@ -51,6 +51,7 @@ const robotsTemplate = readFileSync(join(root, 'scripts/site/robots.txt'), 'utf8
 const virtualFiles = {
   '/sitemap.xml': ['application/xml; charset=utf-8', () => sitemapXml(pages)],
   '/robots.txt': ['text/plain; charset=utf-8', () => fillTokens(robotsTemplate, false)],
+  '/llms.txt': ['text/plain; charset=utf-8', () => fillTokens(llmsTxt(pages), false)],
   [`/${business.indexNowKey}.txt`]: ['text/plain; charset=utf-8', () => business.indexNowKey],
 };
 
